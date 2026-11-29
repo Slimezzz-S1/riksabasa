@@ -1,11 +1,12 @@
 import { ThemedText } from "@/components/themed-text"
 import { ThemedView } from "@/components/themed-view"
-import { questionsData } from "@/constants/data"
+import BulletResult from "@/components/ui/bullet-result"
+import { questionsAmount, questionsData } from "@/constants/data"
 import { Colors } from "@/constants/theme"
 import type { Category, Difficulty, Question, Quiz } from "@/constants/types"
 import { shuffleAnswers, shuffle } from "@/lib/shuffle"
 import { Stack, useLocalSearchParams, useRouter } from "expo-router"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Pressable, ScrollView, StyleSheet, View, Text } from "react-native"
 
 export default function QuizScreen() {
@@ -19,7 +20,7 @@ export default function QuizScreen() {
 			(questionsData[category]?.[difficulty]?.questions ?? [])
 			.map(shuffleAnswers)
 		)
-		.slice(0, 5)
+		.slice(0, questionsAmount[difficulty])
 	)
 
 	
@@ -29,6 +30,16 @@ export default function QuizScreen() {
 			<ThemedView style={styles.center}>
 				<ThemedText>
 					Error : Tidak ada Pertanyaan
+				</ThemedText>
+			</ThemedView>
+		)
+	}
+
+	if (questions.length < questionsAmount[difficulty]) {
+		return (
+			<ThemedView style={styles.center}>
+				<ThemedText>
+					Error : Pertanyaan tidak cukup
 				</ThemedText>
 			</ThemedView>
 		)
@@ -46,21 +57,25 @@ interface QuizContentProps {
 function QuizContent({ questions } : QuizContentProps) {
 	const router = useRouter()
 	const [index, setIndex] = useState(0)
-	const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null))
+	const [pickedAnswer, setPickedAnswer] = useState<(number | null)[]>(() => questions.map(() => null))
 	const [finished, setFinished] = useState(false)
 
-	const current = questions[index]
+	const allAnswered = pickedAnswer.every((p) => p !== null)
 
-	const isLast = index === questions.length - 1
-	const allAnswered = picked.every((p) => p !== null)
+	const pick = (answerIndex: number) => setPickedAnswer((prev) => prev.map((p, i) => (i === index ? answerIndex : p)))
 
-	const pick = (answerIndex: number) => setPicked((prev) => prev.map((p, i) => (i === index ? answerIndex : p)))
-
-  	const score = picked.filter((p, i) => p === questions[i].correctAnswer).length;
+  	const score = pickedAnswer.filter((p, i) => p === questions[i].correctAnswer).length;
 
   	// RESULT
 
 	if (finished) {
+		const bulletAnswers = questions.map((q, i) => ({
+			question: q.question,
+			answer: pickedAnswer[i] !== null ? q.answers[pickedAnswer[i]!] : "-",
+			isCorrect: pickedAnswer[i] === q.correctAnswer,
+			correctAnswer: q.answers[q.correctAnswer],
+		}))
+
 		return (
 			<ThemedView style={styles.root}>
 				<Stack.Screen options={{ title: "Results", headerBackVisible: false }} />
@@ -70,27 +85,7 @@ function QuizContent({ questions } : QuizContentProps) {
 						{score} / {questions.length}
 					</ThemedText>
 
-					{questions.map((q, i) => {
-						const correct = picked[i] === q.correctAnswer
-
-						return (
-							<View key={i} style={styles.reviewItem}>
-								<ThemedText style={styles.reviewQuestion}>
-									{i + 1}. {q.question}
-								</ThemedText>
-
-								<ThemedText style={{ color: correct ? "#4caf50" : "#f44336" }}>
-									Your answer: {picked[i] !== null ? q.answers[picked[i]!] : "-"}
-								</ThemedText>
-
-								{!correct && (
-									<ThemedText style={{ color: "#4caf50" }}>
-										Correct: {q.answers[q.correctAnswer]}
-									</ThemedText>
-								)}
-							</View>
-						)
-					})}
+					<BulletResult answers={bulletAnswers} />
 
 					<Pressable style={styles.primary} onPress={() => router.back()}>
 						<ThemedText style={styles.primaryText}>
@@ -105,45 +100,54 @@ function QuizContent({ questions } : QuizContentProps) {
 	// QUESTION
 
 	return (
+		<QuizScreenQuestion
+			questions={questions}
+			allAnswered={allAnswered}
+			currentQuestionIndex={index}
+			onFinish={() => setFinished(true)}
+			onNextQuestion={() => setIndex(prev => prev + 1)}
+			onPreviousQuestion={() => setIndex(prev => prev - 1)}
+			onPickAnswer={(i) => pick(i)}
+			pickedAnswer={pickedAnswer}
+		/>
+	)
+}
+
+interface QuizScreenQuestionProps {
+	questions : Question[]
+	currentQuestionIndex : number
+	onFinish : () => void
+	allAnswered : boolean
+	onPickAnswer : (i : number) => void
+	pickedAnswer : (number | null)[]
+	onNextQuestion : () => void
+	onPreviousQuestion : () => void
+}
+
+function QuizScreenQuestion({ questions, currentQuestionIndex, onFinish, allAnswered, onPickAnswer, pickedAnswer, onNextQuestion, onPreviousQuestion } : QuizScreenQuestionProps) {
+	const currentQuestion = questions[currentQuestionIndex]
+	const isLast = currentQuestionIndex === questions.length - 1
+
+	return (
 		<ThemedView style={styles.root}>
 			<Stack.Screen />
 
-			<ProgressHeader currentQuestion={index + 1} questionLength={questions.length} />
+			<ProgressHeader currentQuestion={currentQuestionIndex + 1} questionLength={questions.length} />
 
 			<ScrollView contentContainerStyle={styles.container}>
 				<ThemedView style={styles.questionWrapper}>
 					<ThemedText style={styles.question}>
-						{current.question}
+						{currentQuestion.question}
 					</ThemedText>
 				</ThemedView>
 
-				{current.answers.map((answer, i) => {
-					const selected = picked[index] === i
-
-					return (
-						<Pressable
-							key={i}
-							onPress={() => pick(i)}
-							style={[styles.answer, selected && styles.answerSelected]}
-						>
-							<View style={styles.answerCircle}>
-								<Text style={styles.answerCircleText}>
-									{["A", "B", "C", "D"][i]}
-								</Text>
-							</View>
-
-							<ThemedText style={{...(selected ? styles.answerSelectedText : {}), ...styles.answerText}}>
-								{answer}
-							</ThemedText>
-						</Pressable>
-					)
-				})}
+				<AnswerChoices answers={currentQuestion.answers} onPickAnswer={onPickAnswer} pickedAnswer={pickedAnswer[currentQuestionIndex]} />
 
 				<View style={styles.navRow}>
 				<Pressable
-					style={[styles.secondary, index === 0 && styles.disabled]}
-					disabled={index === 0}
-					onPress={() => setIndex(index - 1)}
+					style={[styles.secondary, currentQuestionIndex === 0 && styles.disabled]}
+					disabled={currentQuestionIndex === 0}
+					onPress={onPreviousQuestion}
 				>
 					<ThemedText>
 						Back
@@ -154,7 +158,7 @@ function QuizContent({ questions } : QuizContentProps) {
 					<Pressable
 						style={[styles.primary, !allAnswered && styles.disabled]}
 						disabled={!allAnswered}
-						onPress={() => setFinished(true)}
+						onPress={onFinish}
 					>
 					<ThemedText style={styles.primaryText}>
 						Finish
@@ -163,7 +167,7 @@ function QuizContent({ questions } : QuizContentProps) {
 				) : (
 					<Pressable
 						style={styles.primary}
-						onPress={() => setIndex(index + 1)}
+						onPress={onNextQuestion}
 					>
 					<ThemedText style={styles.primaryText}>
 						Next
@@ -176,58 +180,94 @@ function QuizContent({ questions } : QuizContentProps) {
 	)
 }
 
+interface AnswerChoicesProps {
+	answers : Question["answers"]
+	pickedAnswer : number | null
+	onPickAnswer : (i : number) => void
+}
+
+function AnswerChoices({ answers, pickedAnswer, onPickAnswer } : AnswerChoicesProps) {
+	return answers.map((answer, i) => {
+		const selected = pickedAnswer === i
+
+		return (
+			<Pressable
+				key={i}
+				onPress={() => onPickAnswer(i)}
+				style={[styles.answer, selected && styles.answerSelected]}
+			>
+				<View style={styles.answerCircle}>
+					<Text style={styles.answerCircleText}>
+						{["A", "B", "C", "D"][i]}
+					</Text>
+				</View>
+
+				<ThemedText style={{...(selected ? styles.answerSelectedText : {}), ...styles.answerText}}>
+					{answer}
+				</ThemedText>
+			</Pressable>
+		)
+	})
+}
+
 interface ProgressBarProps {
 	currentQuestion : number
 	questionLength : number
 }
 
-function ProgressHeader({ currentQuestion, questionLength } : ProgressBarProps) {
-	const [posX, setPosX] = useState<number>(0)
+function ProgressHeader({ currentQuestion, questionLength }: ProgressBarProps) {
+    const percent = questionLength > 0 ? Math.min(100, (currentQuestion / questionLength) * 100) : 0
 
-	useEffect(() => {
-		setPosX((currentQuestion / 100) * questionLength)
-	}, [currentQuestion])
+    return (
+        <ThemedView style={styles.wrapper}>
+            <View style={styles.progressTextWrapper}>
+                <Text style={styles.progressText}>
+                    {currentQuestion}/{questionLength}
+                </Text>
+            </View>
 
-	return (
-		<ThemedView>
-			<View style={styles.progressTextWrapper}>
-				<Text style={styles.progressText}>
-					{currentQuestion}/{questionLength}
-				</Text>
-			</View>
-
-			<View style={styles.progress}>
-				<View style={styles.progressInner} />
-			</View>
-		</ThemedView>
-	)
+            <View style={styles.progress}>
+                <View style={[styles.progressInner, { width: `${percent}%` }]} />
+            </View>
+        </ThemedView>
+    )
 }
 
 const styles = StyleSheet.create({
+	wrapper: {
+        gap: 8,
+    },
+    progressTextWrapper: {
+        alignItems: "flex-end",
+    },
+    progressText: {
+        fontSize: 14,
+        opacity: 0.7,
+    },
+    progress: {
+        height: 10,
+        borderRadius: 5,
+        backgroundColor: "#8884",
+        overflow: "hidden",
+    },
+    progressInner: {
+        height: "100%",
+        borderRadius: 5,
+        backgroundColor: Colors.light.accentColor
+    },
 	progressRoot : {
 		color : Colors.light.accentColor
 	},
-	progress : {
-		position : "relative",
-		width : "100%",
-		padding : 12
-	},
-	progressInner : {
-		backgroundColor : Colors.light.text
-	},
-	progressText : {
-		color : Colors.light.text
-	},
-	progressTextWrapper : {
-
-	},
 	root: {
-		flex: 1
+		flex: 1,
+		padding : 12,
+		gap : 12
 	},
 	questionWrapper : {
 		backgroundColor : Colors.light.accentColor,
 		padding : 16,
-		borderRadius : 16
+		borderRadius : 16,
+		minHeight : 100,
 	},
 	question: {
 		fontSize: 22,
@@ -241,7 +281,6 @@ const styles = StyleSheet.create({
 		alignItems: "center"
 	},
 	container: {
-		padding: 20,
 		gap: 12
 	},
 	answer: {

@@ -2,14 +2,14 @@ import { ThemedText } from "@/components/themed-text"
 import { ThemedView } from "@/components/themed-view"
 import { Image, StyleSheet, View } from "react-native"
 import { Colors } from "./theme"
-import { CarouselItemProps, HeroCarouselItem } from "@/components/ui/hero-carousel"
-import { QuestionsData } from "./types"
+import { CarouselItemProps } from "@/components/ui/hero-carousel"
+import { Category, Difficulty, QuestionsData } from "./types"
+import { OptionProps } from "@/components/ui/select"
 
 const styles = StyleSheet.create({
     root : {
-        position : "relative",
-        width : 480,
-        height : 350,
+        width : "100%",
+        height : "100%",
         backgroundColor : Colors.light.accentColor,
         padding : 24,
         paddingBottom : 0,
@@ -19,13 +19,12 @@ const styles = StyleSheet.create({
         overflow : "hidden"
     },
     TextWrapper : {
-        display : "flex",
         justifyContent : "center",
         width : "50%",
     },
     text : {
         color : "white",
-        fontSize : 30,
+        fontSize : 24,
         lineHeight : 30 * 1.15
     },
     background: {
@@ -86,6 +85,14 @@ export const indexItems : CarouselItemProps[] = [
         )
     },
 ]
+
+export const questionsAmount : Record<Difficulty, number> = {
+    "easy" : 5,
+    "intermediate" : 7,
+    "medium" : 10,
+    "hard" : 13,
+    "expert" : 15
+}
 
 export const questionsData : QuestionsData = {
     "bahasa-indonesia":  {

@@ -1,5 +1,5 @@
 import { ThemedView } from "@/components/themed-view"
-import { HeroCarouselItem } from "@/components/ui/hero-carousel"
+import HeroBanner from "@/components/ui/hero-banner"
 import Select, { OptionProps } from "@/components/ui/select"
 import { useLocalSearchParams } from "expo-router"
 import { ScrollView, StyleSheet} from "react-native"
@@ -10,7 +10,7 @@ export default function DifficultyScreen() {
     const options: OptionProps[] = [
         {
             title: "Mudah",
-            description: "ez bett anjir",
+            description: "materi dasar untuk pemula",
             url: {
             pathname: "/quiz", params: {
                 category,
@@ -21,7 +21,7 @@ export default function DifficultyScreen() {
         },
         {
             title: "Menengah",
-            description: "atau disebut intermediate",
+            description: "Soal soal menengah untuk pemanasan",
             url: {
                 pathname: "/quiz",
                 params: {
@@ -33,7 +33,7 @@ export default function DifficultyScreen() {
         },
         {
             title: "Sedang",
-            description: "50/50",
+            description: "latihan lebih banyak dengan soal variatif",
             url: {
                 pathname: "/quiz",
                 params: {
@@ -45,7 +45,7 @@ export default function DifficultyScreen() {
         },
         {
             title: "Sulit",
-            description: "hese any",
+            description: "Tingkat kesulitan yang cukup menantang",
             url: {
                 pathname: "/quiz",
                 params: {
@@ -57,7 +57,7 @@ export default function DifficultyScreen() {
         },
         {
             title: "Sangat Sulit",
-            description: "Level Impossible",
+            description: "Uji kemampuan dengan soal lebih menantang",
             url: {
                 pathname: "/quiz",
                 params: {
@@ -72,7 +72,7 @@ export default function DifficultyScreen() {
     return (
         <ThemedView style={styles.root}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                <HeroCarouselItem text={`${category}\nPilih level yang kamu ingin pelajari`} />
+                <HeroBanner text={`${category}\nPilih level yang kamu ingin pelajari`} />
 
                 <Select text="Pilih kesulitan" options={options} />
             </ScrollView>
