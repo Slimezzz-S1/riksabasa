@@ -1,23 +1,10 @@
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import HeroCarousel from "@/components/ui/hero-carousel";
 import Category, { OptionProps } from "@/components/ui/select";
+import TabHeader from "@/components/ui/tab-header";
+import TabScreen from "@/components/ui/tab-screen";
 import { indexItems } from "@/constants/data";
-import { Colors } from "@/constants/theme";
-import { StyleSheet, View, } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-function HomeHeader() {
-	const insets = useSafeAreaInsets()
-
-	return (
-		<View style={[styles.header, { paddingTop: insets.top }]}>
-			<ThemedText style={styles.headerTitle}>
-				RiksaBasa
-			</ThemedText>
-		</View>
-	)
-}
+import React from "react";
+import { StyleSheet } from "react-native";
 
 export default function HomePage() {
 	const categories : OptionProps[] = [
@@ -60,31 +47,12 @@ export default function HomePage() {
 	]
 
 	return (
-		<>
-		<HomeHeader />
-
-		<ThemedView style={styles.section}>
+		<TabScreen header={(
+			<TabHeader />
+		)}>
 			<HeroCarousel items={indexItems} />
 
-			<Category text="Pilih Kategori" options={categories} />
-		</ThemedView>
-		</>
+			<Category text="Choose" options={categories} />
+		</TabScreen>
 	)
 }
-
-const styles = StyleSheet.create({
-	header: {
-		backgroundColor: Colors.light.accentColor,
-		paddingBottom: 14,
-		paddingHorizontal: 16,
-	},
-	headerTitle: {
-		color: "#fff",
-		fontSize: 20,
-		fontWeight: "bold",
-	},
-	section : {
-		padding : 16,
-		gap : 16
-	},
-})

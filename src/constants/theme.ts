@@ -18,7 +18,9 @@ export const Colors = {
     textSecondary: '#60646C',
     lightAccentColor : "#32856b",
     accentColor : "#1b604b",
-    secondaryColor: "#dfa464"
+    secondaryColor: "#dfa464",
+    right : "#15c70f",
+    wrong : "#df0c0c"
   },
   dark: {
     text: '#ffffff',
@@ -29,7 +31,9 @@ export const Colors = {
     textSecondary: '#B0B4BA',
     accentColor : "#1b604b",
     lightAccentColor : "#30a898",
-    secondaryColor: "#dfa464"
+    secondaryColor: "#dfa464",
+    right : "#15c70f",
+    wrong : "#df0c0c"
   },
 } as const;
 

@@ -29,13 +29,13 @@ export default function BulletResult({ answers } : BulletResultProps) {
                             {answer.question}
                         </Text>
 
-                        <Text style={styles.answer}>
-                            {answer.answer}
+                        <Text style={[styles.answer, answer.isCorrect ? styles.answerRight : styles.answerWrong]}>
+                            Jawaban kamu : {answer.answer}
                         </Text>
 
                         {!answer.isCorrect && (
                             <Text style={styles.correctAnswer}>
-                                {answer.correctAnswer}
+                                Jawaban : {answer.correctAnswer}
                             </Text>
                         )}
                     </View>
@@ -80,10 +80,17 @@ const styles = StyleSheet.create({
         flexDirection : "column",
     },
     answerQuestion : {
-        
+        fontSize : 20,
+        fontWeight : "bold"
     },
     answer : {
         
+    },
+    answerRight : {
+        color : Colors.light.right
+    },
+    answerWrong : {
+        color : Colors.light.wrong
     },
     correctAnswer : {
 

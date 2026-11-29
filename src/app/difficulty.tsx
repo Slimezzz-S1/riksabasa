@@ -1,11 +1,12 @@
 import { ThemedView } from "@/components/themed-view"
 import HeroBanner from "@/components/ui/hero-banner"
+import Screen from "@/components/ui/screen"
 import Select, { OptionProps } from "@/components/ui/select"
 import { useLocalSearchParams } from "expo-router"
-import { ScrollView, StyleSheet} from "react-native"
+import { StyleSheet} from "react-native"
 
 export default function DifficultyScreen() {
-    const { category } = useLocalSearchParams<{ category: string }>()
+    const { category, title } = useLocalSearchParams<{ category: string, title : string }>()
 
     const options: OptionProps[] = [
         {
@@ -70,22 +71,10 @@ export default function DifficultyScreen() {
     ]
 
     return (
-        <ThemedView style={styles.root}>
-            <ScrollView contentContainerStyle={styles.scrollContainer}>
-                <HeroBanner text={`${category}\nPilih level yang kamu ingin pelajari`} />
+        <Screen>
+            <HeroBanner text={`${title}\nPilih level yang kamu ingin pelajari`} />
 
-                <Select text="Pilih kesulitan" options={options} />
-            </ScrollView>
-        </ThemedView>
+            <Select text="pilih level" options={options} />
+        </Screen>
     )
 }
-
-const styles = StyleSheet.create({
-    root: {
-        flex: 1,
-    },
-    scrollContainer : {
-        padding : 16,
-        gap : 16
-    }
-})
