@@ -10,6 +10,7 @@ export function shuffle<T>(array : readonly T[]) : T[] {
 
 		[tmp[currentIndex], tmp[randomIndex]] = [tmp[randomIndex], tmp[currentIndex]]
 	}
+ 
 
 	return tmp
 }
@@ -26,5 +27,5 @@ export function shuffleAnswers(q: Question): Question {
 		...q,
 		answers: order.map((i) => q.answers[i]),
 		correctAnswer: order.indexOf(q.correctAnswer),
-	};
+	}
 }

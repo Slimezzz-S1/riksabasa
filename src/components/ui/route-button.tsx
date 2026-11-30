@@ -1,11 +1,13 @@
 import { Href, useRouter } from "expo-router"
-import { Pressable, PressableProps } from "react-native"
+import { Pressable, PressableProps, StyleProp, StyleSheet, ViewStyle } from "react-native"
 import { ThemedText } from "../themed-text"
 import { ReactNode } from "react"
+import { Colors } from "@/constants/theme"
 
-interface BaseProps extends Omit<PressableProps, "children"> {
+interface BaseProps extends Omit<PressableProps, "children" | "style"> {
     text? : string
     children? : ReactNode
+    style? : StyleProp<ViewStyle>
 }
 
 type RouteButtonProps = BaseProps & (
@@ -23,7 +25,7 @@ export default function RouteButton({ text, to, goBack, children, style, onPress
 
     return (
         <Pressable
-            style={style}
+            style={[styles.button, style]}
             onPress={(e) => {
                 onPress?.(e)
 
@@ -46,7 +48,7 @@ export default function RouteButton({ text, to, goBack, children, style, onPress
             {...rest}
         >
             {text && (
-                <ThemedText>
+                <ThemedText style={styles.buttonText}>
                     {text}
                 </ThemedText>
             )}
@@ -55,3 +57,15 @@ export default function RouteButton({ text, to, goBack, children, style, onPress
         </Pressable>
     )
 }
+
+const styles = StyleSheet.create({
+    button : {
+        backgroundColor : Colors.light.accentColor,
+        borderRadius : 12,
+        padding : 12
+    },
+    buttonText : {
+        color : Colors.light.background,
+        textAlign : "center"
+    }
+})

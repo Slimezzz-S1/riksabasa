@@ -3,13 +3,13 @@ import { ThemedView } from "@/components/themed-view"
 import BulletResult from "@/components/ui/bullet-result"
 import { names, questionsAmount, questionsData } from "@/constants/data"
 import { Colors } from "@/constants/theme"
-import { categories, type Category, type Difficulty, type Question, type Quiz } from "@/constants/types"
+import { type Category, type Difficulty, type Question, type Quiz } from "@/constants/types"
 import { shuffleAnswers, shuffle } from "@/lib/shuffle"
-import { Stack, useLocalSearchParams, useRouter } from "expo-router"
+import { useLocalSearchParams, useRouter } from "expo-router"
 import { useState } from "react"
-import { Pressable, ScrollView, StyleSheet, View, Text } from "react-native"
+import { Pressable, StyleSheet, View, Text } from "react-native"
 import Screen from "@/components/ui/screen"
-import RouteButton from "@/components/ui/route-button"
+import QuizHero from "@/components/ui/quiz-hero"
 
 export default function QuizScreen() {
 	const { category, difficulty } = useLocalSearchParams<{
@@ -19,7 +19,7 @@ export default function QuizScreen() {
 	
 	const [questions] = useState<Question[]>(
 		shuffle(
-			(questionsData[category]?.[difficulty]?.questions ?? [])
+			(questionsData[category]?.[difficulty]?.questions ?? [])			
 			.map(shuffleAnswers)
 		)
 		.slice(0, questionsAmount[difficulty])
@@ -76,15 +76,13 @@ function QuizContent({ questions, category, difficulty } : QuizContentProps) {
 		const bulletAnswers = questions.map((q, i) => ({
 			question: q.question,
 			answer: pickedAnswer[i] !== null ? q.answers[pickedAnswer[i]!] : "-",
-			isCorrect: pickedAnswer[i] === q.correctAnswer,
+			isCorrect: pickedAnswer[i] === q.correctAnswer,	
 			correctAnswer: q.answers[q.correctAnswer],
 		}))
 
 		return (
 			<Screen title="Hasil">
-				<ThemedText style={styles.resultQuiz}>
-					{names[category] + " - " + names[difficulty]}
-				</ThemedText>
+				<QuizHero text={names[category] + " - " + names[difficulty]} />
 
 				<ThemedText style={styles.score}>
 					{score} / {questions.length}
@@ -360,9 +358,4 @@ const styles = StyleSheet.create({
 	reviewQuestion: {
 		fontWeight: "600"
 	},
-	resultQuiz : {
-		fontWeight : "bold",
-		fontSize : 24,
-		textAlign : "center"
-	}
 })

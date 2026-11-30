@@ -3,7 +3,7 @@ import { ThemedView } from "@/components/themed-view"
 import { Image, StyleSheet, View } from "react-native"
 import { Colors } from "./theme"
 import { CarouselItemProps } from "@/components/ui/hero-carousel"
-import { Category, Difficulty, QuestionsData } from "./types"
+import { categories, Category, Content, Difficulty, MaterialDataProps, QuestionsData } from "./types"
 import { OptionProps } from "@/components/ui/select"
 
 const styles = StyleSheet.create({
@@ -94,23 +94,20 @@ export const questionsAmount: Record<Difficulty, number> = {
     "expert": 15
 }
 
-export const names : Record<Difficulty | Category, string> = {
-    "bahasa-indonesia" : "Bahasa Indonesia",
-    "bahasa-sunda" : "Bahasa Sunda",
-    "sastra-indonesia" : "Sastra Indonesia",
-    "easy" : "Mudah",
-    "intermediate" : "Menengah",
-    "medium" : "Medium",
-    "hard" : "Sulit",
-    "expert" : "Sangat Sulit"
+export const names: Record<Difficulty | Category, string> = {
+    "bahasa-indonesia": "Bahasa Indonesia",
+    "bahasa-sunda": "Bahasa Sunda",
+    "sastra-indonesia": "Sastra Indonesia",
+    "easy": "Mudah",
+    "intermediate": "Menengah",
+    "medium": "Medium",
+    "hard": "Sulit",
+    "expert": "Sangat Sulit"
 }
 
 export const questionsData: QuestionsData = {
     "bahasa-indonesia": {
         easy: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Kata baku yang tepat adalah?",
@@ -164,7 +161,7 @@ export const questionsData: QuestionsData = {
                 },
                 {
                     question: "Kata yang termasuk kata benda adalah",
-                    answers: ["Memikikrkan", "Kujujuran", "Berjalan", "Cepat"],
+                    answers: ["Memikirkan", "Kujujuran", "Berjalan", "Cepat"],
                     correctAnswer: 1,
                 },
                 {
@@ -191,9 +188,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         intermediate: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Penulisan kata depan yang benar adalah",
@@ -308,9 +302,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         medium: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Kalimat yang paling efektif adalah",
@@ -450,9 +441,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         hard: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Kalimat yang mengandung ambiguitas adalah",
@@ -617,9 +605,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         expert: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Kalimat yang paling efektif dan sesuai kaidah bahasa indonesia adalah ",
@@ -801,9 +786,6 @@ export const questionsData: QuestionsData = {
     },
     "bahasa-sunda": {
         easy: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: 'Basa Sunda tina kecap "makan" nyaeta...',
@@ -858,9 +840,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         intermediate: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: 'Basa sunda lemes tina kecap"makan" nyaeta...',
@@ -935,9 +914,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         medium: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: 'Babasan "Gede hulu" hartina...',
@@ -1042,9 +1018,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         hard: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Kota bandung mengrupa ibu kota...",
@@ -1179,9 +1152,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         expert: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Aksara Sunda ᮊ dibaca...",
@@ -1334,9 +1304,6 @@ export const questionsData: QuestionsData = {
     },
     "sastra-indonesia": {
         easy: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: 'Arti pribahasa"Bagai air di daun talas" Adalah?',
@@ -1392,9 +1359,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         intermediate: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Peribahasa yang tepat untuk seseorang yang selalu ikut-ikutan tanpa pendirian adalah ?",
@@ -1508,9 +1472,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         medium: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Seseorang selalu menyombongkan dirinya, padahal sebenarnya tidak memiliki kemampuan yang cukup. Peribahasa yang tepat adalah ?",
@@ -1667,9 +1628,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         hard: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Rani selalu mengingatkan temannya untuk bersikap baik, tetapi dirinya sendiri sering berbuat buruk. Peribahasa yang tepat adalah ?",
@@ -1872,9 +1830,6 @@ export const questionsData: QuestionsData = {
             ],
         },
         expert: {
-            material: [
-
-            ],
             questions: [
                 {
                     question: "Seseorang ingin mendapatkan hasil besar, tetapi tidak mau berusaha dan hanya berharap keberuntungan. Peribahasa yang paling tepat adalah",
@@ -2108,4 +2063,175 @@ export const questionsData: QuestionsData = {
             ],
         },
     },
+}
+
+export const materialsData: MaterialDataProps = {
+    "bahasa-indonesia": {
+        easy: [
+            {
+                title: "Sinonim dan Antonim",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: "Sinonim adalah kata yang memiliki makna sama atau hampir sama dengan kata lainnya, sedangkan antonim adalah kata yang memiliki makna berlawanan."
+                    },
+                    {
+                        type: "text",
+                        text: `* Sinonim: pintar = cerdas, indah = elok.
+
+* Antonim: tinggi ≠ rendah, rajin ≠ malas.`,
+
+                    }
+                ]
+            },
+            {
+                title: "Kata Benda, Kata Kerja, dan Kata Sifat",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `* Kata benda (nomina) adalah kata yang menyebut nama orang, tempat, benda, atau sesuatu yang bersifat abstrak. Contoh: sekolah, meja, kejujuran.
+
+* Kata kerja (verba) adalah kata yang menyatakan tindakan atau kegiatan. Contoh: membaca, menulis, berlari.
+
+* Kata sifat (adjektiva) adalah kata yang menjelaskan sifat atau keadaan. Contoh: rajin, tinggi, cerdas.`,
+                    }
+                ]
+            },
+            {
+                title: "Kata Baku",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: "Kata baku merupakan kata yang penulisannya sesuai dengan kaidah bahasa Indonesia yang berlaku dan digunakan dalam situasi formal.",
+                    },
+                    {
+                        type: "text",
+                        text: `* Baku: jadwal, izin, aktivitas.
+
+* Tidak baku: jadual, ijin, aktifitas.`,
+                    }
+                ]
+            },
+            {
+                title: "Kata Keterangan Waktu",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kata keterangan waktu adalah kata yang menjelaskan kapan suatu kegiatan atau peristiwa terjadi.
+                        contoh: kemarin, sekarang, besok, tadi, malam ini.`,
+                    },
+
+                ]
+            },
+
+        ],
+        intermediate: [
+            {
+                title: "",
+                description: "",
+                contents: [
+
+                ]
+            },
+        ],
+        medium: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        hard: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        expert: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },]
+    },
+    "sastra-indonesia": {
+        easy: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        intermediate: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        medium: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        hard: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        expert: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },]
+    },
+    "bahasa-sunda": {
+        easy: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        intermediate: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        medium: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        hard: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },],
+        expert: [{
+            title: "",
+            description: "",
+            contents: [
+
+            ]
+        },]
+    }
 }

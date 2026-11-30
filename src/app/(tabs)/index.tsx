@@ -51,7 +51,7 @@ export default function HomePage() {
 		)}>
 			<HeroCarousel items={indexItems} />
 
-			<Category text="Choose" options={categories} />
+			<Category text="Pilih kategori" options={categories} />
 		</TabScreen>
 	)
 }

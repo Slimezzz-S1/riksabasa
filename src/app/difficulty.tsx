@@ -11,7 +11,7 @@ export default function DifficultyScreen() {
     const options: OptionProps[] = [
         {
             title: "Mudah",
-            description: "materi dasar untuk pemula",
+            description: "Materi dasar untuk pemula",
             url: {
             pathname: "/(quiz)/material", params: {
                 category,
@@ -34,7 +34,7 @@ export default function DifficultyScreen() {
         },
         {
             title: "Sedang",
-            description: "latihan lebih banyak dengan soal variatif",
+            description: "Latihan lebih banyak dengan soal variatif",
             url: {
                 pathname: "/quiz",
                 params: {
@@ -58,7 +58,7 @@ export default function DifficultyScreen() {
         },
         {
             title: "Sangat Sulit",
-            description: "Uji kemampuan dengan soal lebih menantang",
+            description: "Soal yang lebih menantang",
             url: {
                 pathname: "/quiz",
                 params: {

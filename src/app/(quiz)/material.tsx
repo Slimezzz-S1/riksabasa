@@ -1,6 +1,8 @@
+import Material from "@/components/ui/material"
+import QuizHero from "@/components/ui/quiz-hero"
 import RouteButton from "@/components/ui/route-button"
 import Screen from "@/components/ui/screen"
-import { questionsData } from "@/constants/data"
+import { materialsData, names, questionsData } from "@/constants/data"
 import { Category, Difficulty } from "@/constants/types"
 import { useLocalSearchParams } from "expo-router"
 import { Text, View } from "react-native"
@@ -11,21 +13,15 @@ export default function MaterialScreen() {
         difficulty: Difficulty
     }>()
 
-    const material = questionsData[category][difficulty].material
+    const materials = materialsData[category][difficulty]
 
     return (
-        <Screen>
-            <Text>
-                ini adalah halaman material
-            </Text>
+        <Screen title="Materi">
+            <QuizHero text={names[category] + " - " + names[difficulty]} />
 
-            <View>
-                {material.map((content, index) => (
-                    <Text key={index} >
-                        {content.text}
-                    </Text>
-                ))}
-            </View>
+            {materials.map((material, index) => (
+                <Material key={index} title={material.title} contents={material.contents} />
+            ))}
 
             <RouteButton    
                 text="Mulai"

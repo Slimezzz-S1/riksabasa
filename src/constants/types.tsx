@@ -13,33 +13,45 @@ export type QuestionsData = {
 }
 
 export type QuizRow = {
-    category: Category;
-    difficulty: Difficulty;
-    material: string;
-    questions: string;
+    category: Category
+    difficulty: Difficulty
+    questions: string
 }
 
 export interface Quiz {
-	material : Content[]
 	questions : Question[]
 }
 
-export interface Text {
+export interface TextContent {
 	type : "text"
 	text : string
 }
 
-export type Content = Text | Image
 
-export interface Image {
+///
+
+export type Content = TextContent | ImageContent
+
+export interface ImageContent {
 	type : "image"
-	text : string
+	text? : string
 	source : ImageSource
 }
-
 
 export interface Question {
 	question : string
 	answers : string[]
 	correctAnswer : number
+}
+
+export interface MaterialProps {
+    title: string
+    description: string
+    contents: Content[]
+}
+
+export type MaterialDataProps = {
+    [C in Category]: {
+        [D in Difficulty]: MaterialProps[]
+    }
 }

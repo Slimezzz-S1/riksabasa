@@ -15,7 +15,7 @@ export default function Select({ text, options, style, ...rest } : SelectProps) 
             <ThemedText style={styles.categoryText}>
                 {text}
             </ThemedText>
-
+            
             {options.map((option, index) => (
                 <Option key={index} {...option} />
             ))}
