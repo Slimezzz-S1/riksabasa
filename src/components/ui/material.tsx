@@ -25,9 +25,10 @@ export default function Material({ title, contents } : Omit<MaterialProps, "desc
         </ThemedView>
     )
 }
-
 const styles = StyleSheet.create({
     item : {
+        width : "100%",
+        alignSelf : "stretch",
         borderWidth : 2,
         borderColor : "#8884",
         borderRadius : 8,
@@ -40,6 +41,7 @@ const styles = StyleSheet.create({
         fontWeight : "bold",
     },
     contents : {
+        width : "100%",
         gap : 12,
     },
 })

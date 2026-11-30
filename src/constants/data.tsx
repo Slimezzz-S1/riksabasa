@@ -2041,7 +2041,7 @@ export const questionsData = {
     },
 }
 
-export const materialsData : MaterialDataProps = {
+export const materialsData: MaterialDataProps = {
     "bahasa-indonesia": {
         easy: [
             {
@@ -2103,110 +2103,847 @@ contoh: kemarin, sekarang, besok, tadi, malam ini.`,
 
                 ]
             },
+            {
+                title: "Tanda Baca",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Tanda baca merupakan simbol dalam tulisan yang digunakan untuk mengatur jeda, memperjelas struktur, serta membantu pembaca memahami maksud suatu kalimat. Tanda baca meliputi tanda titik, koma, tanda tanya, tanda seru, dan tanda petik.
+`,
+                    }
+
+                ]
+            },
 
         ],
         intermediate: [
             {
-                title: "",
+                title: "Kata Depan",
                 description: "",
                 contents: [
+                    {
+                        type: "text",
+                        text: `Kata depan merupakan kata yang digunakan untuk menghubungkan kata atau frasa dengan unsur lain dalam kalimat. Kata depan dapat menunjukkan tempat, arah, waktu, maupun hubungan tertentu.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Konjungsi",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Konjungsi merupakan kata penghubung yang digunakan untuk menghubungkan kata, frasa, klausa, atau kalimat. Konjungsi membantu membentuk hubungan makna antara bagian-bagian bahasa.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Pemilihan Kata Baku",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Pemilihan kata baku berkaitan dengan penggunaan kosakata yang sesuai dengan kaidah Bahasa Indonesia. Ketepatan pemilihan kata dapat meningkatkan kejelasan dan kualitas tulisan.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Istilah dan Makna Kata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Istilah merupakan kata atau gabungan kata yang memiliki makna khusus. Pemahaman istilah membantu seseorang memahami berbagai informasi, baik dalam bidang pendidikan, teknologi, maupun kehidupan sehari-hari.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Penggunaan Tanda Koma",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Tanda koma digunakan untuk memisahkan unsur tertentu dalam kalimat, seperti perincian, bagian kalimat, dan unsur pengantar. Penggunaan tanda koma harus mengikuti struktur serta maksud kalimat.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Makna Denotatif",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Makna denotatif merupakan makna dasar atau makna sebenarnya dari suatu kata, tanpa tambahan makna kiasan maupun perasaan tertentu.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Imbuhan",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Imbuhan merupakan unsur bahasa yang ditambahkan pada kata dasar untuk membentuk kata baru. Penggunaan imbuhan dapat mengubah fungsi, bentuk, maupun makna suatu kata.
+`,
+                    }
+
+                ]
+            },
+
+        ],
+        medium: [
+            {
+                title: "Kalimat Efektif",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kalimat efektif memiliki susunan yang jelas, tidak berlebihan, dan mampu menyampaikan informasi secara tepat. Penyusunan kalimat efektif perlu memperhatikan kesatuan gagasan, kehematan kata, kelogisan, dan ketepatan struktur.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kosakata asing dan Istilah",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kosakata asing dan istilah tertentu digunakan dalam Bahasa Indonesia untuk menyampaikan konsep atau gagasan. Pemahaman terhadap kosakata tersebut diperlukan agar pengguna bahasa dapat memahami informasi secara lebih luas.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Huruf Kapital",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Huruf kapital merupakan huruf yang memiliki bentuk lebih besar dan digunakan berdasarkan aturan ejaan, seperti pada awal kalimat, nama orang, nama tempat, dan nama lembaga.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Majas Personifikasi",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Personifikasi merupakan gaya bahasa yang memberikan sifat, tindakan, atau perilaku manusia kepada benda mati, hewan, atau unsur alam. Majas ini digunakan untuk membuat penyampaian lebih hidup dan ekspresif.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Konjungsi Pertentangan",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Konjungsi pertentangan digunakan untuk menghubungkan dua gagasan yang memiliki perbedaan, pertentangan, atau ketidaksesuaian makna.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Pleonasme",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Pleonasme merupakan penggunaan unsur kata yang berlebihan karena makna suatu unsur sudah tercakup dalam unsur lainnya. Pleonasme dapat muncul dalam percakapan maupun tulisan.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Pembentukan Kata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Pembentukan kata merupakan proses menghasilkan kata baru melalui penggunaan imbuhan, pengulangan, maupun penggabungan unsur kata. Proses ini membantu memperluas kosakata Bahasa Indonesia.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Konjungsi Sebab-Akibat",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Konjungsi sebab-akibat digunakan untuk menjelaskan hubungan antara suatu peristiwa dengan penyebab atau hasil yang ditimbulkannya.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Makna Kata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Pemahaman makna kata mencakup kemampuan mengenali arti, penggunaan, dan konteks suatu kosakata. Pemahaman tersebut membantu seseorang menggunakan bahasa secara tepat.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Ketepatan Penggunaan Kosakata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Ketepatan penggunaan kosakata berkaitan dengan pemilihan kata berdasarkan makna, situasi, konteks, dan kaidah bahasa. Kata yang tepat dapat membantu menghindari kesalahpahaman.`,
+                    }
+
+                ]
+            },
+
+        ],
+        hard: [
+            {
+                title: "Ambiguitas",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Ambiguitas merupakan keadaan ketika suatu kata, frasa, atau kalimat memiliki lebih dari satu kemungkinan makna. Ambiguitas dapat disebabkan oleh susunan kalimat, hubungan antarunsur, atau penggunaan kata yang kurang jelas.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kehemata Kata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kehematan kata merupakan prinsip dalam penyusunan kalimat dengan menggunakan unsur bahasa yang diperlukan tanpa mengurangi kejelasan makna. Prinsip ini bertujuan menghindari pengulangan dan pemborosan kata.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kata Serapan",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kata serapan merupakan kata yang berasal dari bahasa lain dan digunakan dalam Bahasa Indonesia. Kata serapan dapat mengalami penyesuaian ejaan, bentuk, maupun pengucapan sesuai aturan Bahasa Indonesia.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Majas Hiperbola",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Hiperbola merupakan gaya bahasa yang menggunakan ungkapan berlebihan untuk memberikan penekanan, menciptakan kesan kuat, atau menggambarkan suatu keadaan secara ekspresif.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kosa Kata Berdasarkan Perkembangan Zaman",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Bahasa mengalami perkembangan seiring perubahan masyarakat, budaya, teknologi, dan kehidupan sosial. Perkembangan tersebut menghasilkan kosakata baru maupun perubahan penggunaan kata dalam kehidupan sehari-hari.`,
+                    }
+
+                ]
+            },
+            {
+                title: "struktur Kalimat",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Struktur kalimat berkaitan dengan susunan unsur pembentuk kalimat, seperti subjek, predikat, objek, pelengkap, dan keterangan. Struktur yang tepat membantu menghasilkan kalimat yang jelas dan mudah dipahami.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Tanda Titik Dua",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Tanda titik dua digunakan untuk memperkenalkan perincian, penjelasan, atau unsur tertentu setelah bagian kalimat yang mengantarnya, sesuai dengan kaidah tanda baca.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Efisiensi Bahasa",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Efisiensi bahasa merupakan penggunaan bahasa secara tepat, ringkas, dan terarah tanpa menghilangkan informasi penting. Efisiensi bahasa membantu komunikasi berlangsung lebih mudah dan tidak berbelit-belit.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kesalahan Pembentukan Kata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kesalahan pembentukan kata dapat terjadi akibat penggunaan imbuhan, penggabungan kata, atau perubahan bentuk kata yang tidak sesuai dengan kaidah. Pemahaman proses pembentukan kata diperlukan untuk menghasilkan tulisan yang tepat.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kejelasan Kalimat",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kejelasan kalimat berkaitan dengan penyampaian informasi yang tidak membingungkan, memiliki struktur yang sesuai, dan dapat dipahami secara tepat oleh pembaca.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Makna Tersirat",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Makna tersirat merupakan makna yang tidak disampaikan secara langsung, tetapi dapat dipahami melalui konteks, hubungan antarpernyataan, atau situasi komunikasi.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kata Pembanding",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kata pembanding digunakan untuk menunjukkan hubungan perbandingan antara dua hal berdasarkan sifat, keadaan, kualitas, ukuran, atau aspek tertentu.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Logika Bahasa",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Logika bahasa berkaitan dengan kesesuaian hubungan makna, struktur pernyataan, serta kewajaran informasi yang disampaikan. Kalimat yang logis memiliki hubungan gagasan yang jelas dan dapat dipahami.
+`,
+                    }
 
                 ]
             },
         ],
-        medium: [{
-            title: "",
-            description: "",
-            contents: [
+        expert: [
+            {
+                title: "Struktur Kalimat yang Efektif",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Struktur kalimat yang efektif memperhatikan hubungan antara subjek, predikat, objek, pelengkap, dan keterangan. Susunan tersebut harus mampu menyampaikan gagasan dengan jelas, tepat, dan tidak menimbulkan kesalahan pemahaman.`,
+                    }
+                ]
+            },
+            {
+                title: "Kehematan dan Ketepatan Bahasa",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kehematan bahasa berkaitan dengan penggunaan kata secara seperlunya, sedangkan ketepatan bahasa berkaitan dengan kesesuaian kata dan struktur terhadap maksud yang ingin disampaikan. Keduanya merupakan prinsip penting dalam penulisan formal.
+`,
+                    }
 
-            ]
-        },],
-        hard: [{
-            title: "",
-            description: "",
-            contents: [
+                ]
+            },
+            {
+                title: "Paradoks",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Paradoks merupakan pernyataan yang tampak bertentangan dengan logika umum, tetapi dapat mengandung makna tertentu apabila dipahami berdasarkan konteks atau pemikiran yang lebih mendalam.`,
+                    }
 
-            ]
-        },],
-        expert: [{
-            title: "",
-            description: "",
-            contents: [
+                ]
+            },
+            {
+                title: "Ketepatan Pengguna Konjungsi",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Ketepatan penggunaan konjungsi berkaitan dengan kesesuaian kata penghubung terhadap hubungan makna dan struktur kalimat. Konjungsi harus digunakan secara tepat agar tidak menimbulkan pemborosan atau ketidakjelasan.`,
+                    }
 
-            ]
-        },]
+                ]
+            },
+            {
+                title: "Makna komperehensif",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Komprehensif merupakan sifat yang mencakup berbagai aspek secara menyeluruh. Pemahaman terhadap konsep ini berkaitan dengan kemampuan melihat suatu informasi atau persoalan dari berbagai sisi.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Hubungan Antara Unsur Kalimat",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Hubungan antarunsur kalimat mencakup keterkaitan antara kata, frasa, klausa, dan bagian kalimat lainnya. Hubungan tersebut harus tersusun secara tepat agar gagasan dapat disampaikan dengan baik.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kalimat Langsung",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kalimat langsung merupakan kalimat yang menyampaikan ucapan seseorang secara langsung sesuai dengan bentuk ujaran yang disampaikan. Penulisannya memperhatikan penggunaan tanda petik, tanda koma, serta huruf kapital.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Majas Ironi",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Ironi merupakan gaya bahasa yang digunakan untuk menyampaikan sindiran melalui ungkapan yang maknanya berlawanan atau tidak sesuai dengan keadaan sebenarnya. Ironi dapat digunakan untuk menyampaikan kritik secara halus maupun tegas.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Kata yang Menyatakan Tujuan",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kata yang menyatakan tujuan digunakan untuk menjelaskan maksud, arah, atau sesuatu yang ingin dicapai dari suatu tindakan. Penggunaannya harus sesuai dengan struktur kalimat dan hubungan makna.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Makna Resiprokal",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Resiprokal merupakan hubungan yang bersifat timbal balik antara dua pihak atau lebih. Konsep ini dapat digunakan dalam pembahasan bahasa, interaksi sosial, maupun hubungan antarindividu.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Makna Konotatif",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Makna konotatif merupakan makna tambahan yang muncul dari suatu kata berdasarkan konteks, asosiasi, perasaan, atau penggunaan kiasan. Makna konotatif tidak selalu sama dengan makna dasar kata.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Ketepatan Penggunaan Kata",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Ketepatan penggunaan kata berkaitan dengan kesesuaian kosakata terhadap konteks, makna, fungsi, dan kaidah bahasa. Pemilihan kata yang tepat dapat memperjelas maksud serta menghindari penafsiran yang berbeda.
+`,
+                    }
+
+                ]
+            },
+            {
+                title: "Penulisan Kata Gabungan",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Kata gabungan merupakan kombinasi dua kata atau lebih yang membentuk suatu makna tertentu. Penulisannya dapat terpisah, menyatu, atau mengikuti aturan khusus sesuai bentuk dan proses pembentukannya.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Struktur Kalimat dan Kelogisan",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Struktur kalimat dan kelogisan berkaitan dengan susunan unsur bahasa serta hubungan makna yang dapat diterima secara wajar. Kalimat yang baik memiliki hubungan yang jelas antara tindakan, pelaku, dan informasi yang disampaikan.`,
+                    }
+
+                ]
+            },
+            {
+                title: "Validasi Informasi",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Validitas informasi berkaitan dengan tingkat kebenaran, keabsahan, dan keterpercayaan suatu informasi. Penilaian validitas dapat dilakukan dengan memperhatikan sumber, bukti, konteks, serta kesesuaian informasi dengan fakta.`,
+                    }
+
+                ]
+            }
+        ]
     },
     "sastra-indonesia": {
-        easy: [{
-            title: "",
-            description: "",
-            contents: [
+        easy: [
+            {
+                title: "Dasar Sastra Indonesia",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Sebelum masuk ke level, pahami bahwa peribahasa dalam Bahasa Indonesia umumnya terbagi menjadi tiga jenis utama:
+* Perumpamaan: Peribahasa yang menggunakan kata pembanding secara eksplisit seperti bagai, laksana, ibarat, seperti.
+* Pepatah: Peribahasa yang mengandung nasihat atau ajaran dari orang tua/leluhur (biasanya berupa kalimat pernyataan langsung).
+* Bidal / Pemeo: Ungkapan singkat yang mengandung sindiran, peringatan, atau ejekan halus.
+`,
+                    },
+                    {
+                        type: "text",
+                        text: `Perumpamaan Alam & Benda Sehari-hari
 
-            ]
-        },],
-        intermediate: [{
-            title: "",
-            description: "",
-            contents: [
+Pada tahap awal, fokuslah pada cara nenek moyang kita membandingkan sifat manusia dengan benda atau fenomena alam yang mudah dilihat.
+* Prinsip Logika: Amati sifat fisik benda tersebut. Misalnya, bagaimana sifat air jika diletakkan di atas daun yang licin? Bagaimana bunyi wadah yang kosong dibandingkan wadah yang penuh? Atau bagaimana ukuran tiang bangunan dibandingkan pasak (penahannya)?
+* Target Belajar: Mampu menerka makna kiasan hanya dengan membayangkan logika fisik dari benda atau hewan yang disebutkan dalam kalimat.`,
+                    },
+                ],
+            },
+        ],
+        intermediate: [
+            {
+                title: "Konsep Hubungan Sebab-Akibat & Sifat Dasar Manusia",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Pada tahap ini, materi bergeser ke interaksi sosial dasar dan ketidaksempurnaan manusia.
+* Prinsip Logika: Pahami konsep kontras dan kemiripan. Dalam sastra lama, hal baik sering disimbolkan dengan cairan yang menyehatkan (seperti air susu), sementara hal buruk/beracun disimbolkan dengan getah beracun (tuba). Selain itu, perhatikan juga metafora dari buah-buahan atau bagian tubuh hewan untuk menggambarkan kemiripan maupun cacat alami.
+* Target Belajar: Memahami simbol-simbol klasik dalam sastra Melayu lama yang sering dipakai untuk menggambarkan balasan perbuatan dan sifat manusia.`,
+                    },
+                ],
+            },
+        ],
+        medium: [
+            {
+                title: " Konsep Perjuangan, Kerja Sama, & Keteguhan Sikap",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Level 3 — Konsep Perjuangan, Kerja Sama, & Keteguhan Sikap
 
-            ]
-        },],
-        medium: [{
-            title: "",
-            description: "",
-            contents: [
-
-            ]
-        },],
-        hard: [{
-            title: "",
-            description: "",
-            contents: [
-
-            ]
-        },],
-        expert: [{
-            title: "",
-            description: "",
-            contents: [
-
-            ]
-        },]
+Memasuki tingkat menengah, peribahasa tidak lagi sekadar menggambarkan sifat individu, melainkan filosofi hidup dalam bermasyarakat dan menghadapi rintangan.
+* Prinsip Logika: Fokus pada dua tema besar: kolektivitas (kebersamaan) dan proses (usaha). Perhatikan bagaimana sastra menggunakan ekosistem alam (seperti tumbuhan di tepi sungai, hewan di dalam ruang sempit, atau perjalanan menyusuri sungai) untuk menggambarkan pentingnya bergaul luas, bekerja sama, dan bersusah payah sebelum meraih hasil.
+* Target Belajar: Mampu menangkap pesan moral di balik kalimat pepatah yang berkaitan dengan etos kerja, solidaritas, dan kewaspadaan.`,
+                    },
+                ],
+            },
+        ],
+        hard: [
+            {
+                title: "Konsep Ironi, Sindiran Halus, & Konsekuensi Tindaka",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Di tingkat lanjut, makna peribahasa sering kali tidak terlihat secara harfiah karena mengandung sindiran (satire), paradoks, atau peringatan keras.
+* Prinsip Logika: Pelajari konsep ironi—ketika niat atau tindakan seseorang justru berbalik merugikan dirinya sendiri, atau ketika ucapan seseorang bertentangan dengan tindakannya. Perhatikan juga analogi mengenai skala kerugian (misalnya, melakukan tindakan ekstrem yang merusak segalanya hanya demi menyelesaikan masalah sepele).
+* Target Belajar: Mampu menganalisis situasi sosial yang kompleks atau konflik, lalu mencocokkannya dengan sindiran yang paling tepat.`,
+                    },
+                ],
+            },
+        ],
+        expert: [
+            {
+                title: " Konsep Kebijaksanaan Tingkat Tinggi & Filsafat Hidup",
+                description: "",
+                contents: [
+                    {
+                        type: "text",
+                        text: `Pada level tertinggi, peribahasa menggunakan metafora yang lebih dalam, kontras yang tajam, dan pengamatan psikologis.
+* Prinsip Logika: Fokus pada tiga hal:
+	1. Kerendahan hati & kematangan diri (menggunakan filosofi tumbuhan pertanian seperti padi).
+	2. Bahaya tersembunyi & pengkhianatan (analogi api yang tersembunyi di balik sekam, atau penjaga yang justru merusak).
+	3. Bias penilaian manusia (bagaimana manusia sering kali buta terhadap kekurangan besar diri sendiri, tetapi sangat tajam melihat kesalahan kecil orang lain).
+* Target Belajar: Mampu membedakan nuansa makna antarperibahasa yang mirip dan menerapkannya pada konteks nasihat yang mendalam.`,
+                    },
+                ],
+            },
+        ],
     },
     "bahasa-sunda": {
         easy: [{
-            title: "",
+            title: "Pangaweruh dasar basa sunda",
             description: "",
             contents: [
-
+                {
+                    type: "text",
+                    text: `1. Pangawenoh basa Sunda 
+Basa Sunda nyaéta salah sahiji basa daérah anu digunakeun ku masarakat Sunda, utamana di Jawa Barat jeung sabudeureunana. Basa Sunda mangrupa bagian tina kabudayaan anu kudu dijaga jeung dilestarikeun.`,
+                },
+                {
+                    type: "text",
+                    text: `2. Kecap Sapopoé
+Dina kahirupan sapopoé, aya rupa-rupa kecap basa Sunda anu digunakeun pikeun nyebut barang, kagiatan, jeung kaayaan.
+Contona:
+- Kecap pikeun kagiatan di imah.
+- Kecap pikeun kagiatan di sakola.
+- Kecap pikeun nyebut anggota kulawarga.
+- Kecap pikeun nyebut barang di sabudeureun urang.`,
+                },
+                {
+                    type: "text",
+                    text: `3. Tatakrama Basa Sunda
+Dina komunikasi, masarakat Sunda miboga kabiasaan ngagunakeun kecap-kecap anu sopan. Tatakrama basa digunakeun pikeun ngahargaan jalma séjén.
+Contona, nalika papanggih jeung batur, ménta idin, atawa nalika rék ngucapkeun rasa nuhun`,
+                }
             ]
         },],
         intermediate: [{
-            title: "",
+            title: "Undak-usuk basa",
             description: "",
             contents: [
-
+                {
+                    type: "text",
+                    text: `1. Harti undak-usuk bahasa Sunda
+       Tujuanana nyaéta sangkan komunikasi lumangsung kalayan sopan tur merenah.`,
+                },
+                {
+                    type: "text",
+                    text: `2. Ragam Basa Sunda
+    Dina basa Sunda, aya sababaraha ragam basa anu dipaké dina kahirupan sapopoé.
+Basa loma: Basa anu biasa dipaké nalika ngobrol jeung babaturan atawa jalma anu geus akrab.
+Basa lemes: Basa anu dipaké pikeun némbongkeun rasa hormat ka jalma séjén.`,
+                },
+                {
+                    type: "text",
+                    text: `3. Kecap Gaganti Jalma
+    Kecap gaganti jalma digunakeun pikeun ngaganti ngaran jalma dina hiji kalimah.
+Dina basa Sunda, kecap gaganti jalma bisa béda-béda gumantung kana kaayaan jeung tingkat kasopanan.`,
+                },
+                {
+                    type: "text",
+                    text: `4. Salam dina Basa Sunda
+Salam mangrupa bagian tina tatakrama komunikasi. Salam biasana dipaké nalika ngamimitian paguneman, papanggih jeung batur, atawa nalika rék pamitan.`,
+                }
             ]
         },],
         medium: [{
-            title: "",
+            title: "Babasan jeung hartina",
             description: "",
             contents: [
-
+                {
+                    type: "text",
+                    text: `1. Naon eta Babasan 
+    Babasan nyaéta ungkara atawa gabungan kecap anu miboga harti husus. Hartina henteu salawasna sarua jeung harti kecap-kecap anu nyusunna.
+Babasan biasana dipaké pikeun ngagambarkeun sipat, kalakuan, atawa kaayaan hiji jalma.`,
+                },
+                {
+                    type: "text",
+                    text: `2. Ciri-Ciri Babasan
+    Wangunna mangrupa g abungan sababaraha kecap.
+Miboga harti husus.
+Mindeng dipaké dina paguneman sapopoé.
+Ngandung ajén kahirupan jeung piwuruk.`,
+                },
+                {
+                    type: "text",
+                    text: `3. Fungsi Babasan
+    Babasan miboga sababaraha fungsi, di antarana:
+Ngagambarkeun karakter hiji jalma.
+Nepikeun naséhat sacara singget.
+Ngajarkeun ajén moral.
+Nambahan kaéndahan dina basa Sunda.`,
+                },
+                {
+                    type: "text",
+                    text: `4. Babasan dina Kahirupan Sapopoé
+    Babasan mindeng dipaké pikeun ngajelaskeun kalakuan jalma, saperti sipat sombong, rajin, bageur, atawa jalma anu teu daék narima naséhat.
+Ku kituna, urang kudu bisa ngarti kana maksud hiji babasan dumasar kana kontéks kalimahna.`,
+                }
             ]
         },],
         hard: [{
-            title: "",
+            title: "Wawasan daerah jeung tempat wisata di Jawa Barat",
             description: "",
             contents: [
+                {
+                    type: "text",
+                    text: `1. Kaayaan Géografis Jawa Barat
+    Jawa Barat mangrupa salah sahiji provinsi di Indonésia anu miboga rupa-rupa kaayaan alam. Wilayahna diwangun ku pagunungan, dataran luhur, dataran handap, situ, walungan, jeung basisir.
+Kaayaan alam ieu ngajadikeun Jawa Barat miboga poténsi wisata anu rupa-rupa.`,
+                },
+                {
+                    type: "text",
+                    text: `2. Kota Jeung kabupaten di Jawa Barat 
+    Jawa Barat miboga loba kota jeung kabupatén anu masing-masing miboga ciri has, boh tina segi budaya, sajarah, boh kadaharan tradisional.
 
+Kota-kota di Jawa Barat nyaeta : 
+- Bandung
+- Cirebon
+- Bogor 
+- Bekasi
+- Banjar
+- Cimahi
+- Tasikmalaya 
+- Depok
+- Sukabumi
+
+Kabupaten di Jawa Barat nyaeta :
+- Bandung
+- Bandung Barat
+- Bekasi
+- Bogor
+- Ciamis
+- Cirebon
+- Garut
+- Indramayu 
+- Karawang 
+- Kuningan 
+- Majalengka 
+- Pangandaran 
+- Purwakarta 
+- Subang
+- Sukabumi 
+- Sumedang 
+- Tasikmalaya 
+
+Sababaraha wilayah miboga peran penting dina kamekaran budaya Sunda.`,
+                },
+                {
+                    type: "text",
+                    text: `3. Wisata Alam
+    Wisata alam di Jawa Barat ngawengku sababaraha jenis tempat, di antarana:
+- Wisata gunung jeung pagunungan.
+- Wisata situ jeung waduk.
+- Wisata curug atawa cai terjun.
+- Wisata basisir jeung laut.
+- Wisata leuweung jeung perkebunan.`
+                },
+                {
+                    type: "text",
+                    text: `4. Situs Sajarah jeung Budaya
+    Salian wisata alam, Jawa Barat ogé miboga rupa-rupa tempat anu patali jeung sajarah karajaan, kahirupan masarakat baheula, sarta kamekaran budaya Sunda.
+Tempat-tempat sajarah ieu jadi bukti yén Jawa Barat miboga warisan budaya anu penting.`,
+                },
+                {
+                    type: "text",
+                    text: `5. Kadaharan Khas Daérah
+    Unggal daérah di Jawa Barat miboga kadaharan has anu jadi ciri idéntitasna. Kadaharan tradisional mangrupa salah 
+sahiji warisan budaya anu kudu dijaga.`,
+                }
             ]
         },],
         expert: [{
-            title: "",
+            title: "Aksara Sunda, Imah adat, jeung kampung adat",
             description: "",
             contents: [
-
+                {
+                    type: "text",
+                    text: `1. Sajarah jeung Pangaweruh Aksara Sunda
+    Aksara Sunda mangrupa sistem tulisan tradisional anu dipaké pikeun nuliskeun basa Sunda.
+Aksara Sunda miboga wangun jeung aturan panulisan sorangan. Aksara ieu mangrupa salah sahiji warisan budaya anu penting pikeun masarakat Sunda.
+Dina aksara Sunda, aya sababaraha kelompok aksara, nyaéta:
+Aksara ngalagena.
+Aksara swara.
+Rarangkén.
+Angka Sunda.`,
+                },
+                {
+                    type: "image",
+                    source: require("@/assets/materials/WhatsApp Image 2026-11-26 at 08.16.16.jpeg")
+                },
+                {
+                    type: "text",
+                    text: `2. Wangun Imah Adat Sunda
+    Imah adat Sunda mangrupa wangunan tradisional anu ngagambarkeun kabudayaan jeung kahirupan masarakat Sunda.
+Wangun imah adat Sunda biasana miboga ciri has dina bagian hateupna. Wangunanana ogé loba ngagunakeun bahan alam anu aya di sabudeureun lingkungan.
+Sababaraha wangun hateup imah adat Sunda miboga ngaran jeung ciri anu béda-béda.`
+                },
+                {
+                    type: "image",
+                    source: require("@/assets/materials/WhatsApp Image 2026-11-26 at 08.16.42.jpeg")
+                },
+                {
+                    type: "text",
+                    text: `3. Bahan jeung Falsafah Imah Adat
+    Imah tradisional Sunda henteu ngan ukur dipaké pikeun tempat cicing, tapi ogé ngandung ajén budaya.
+Dina pangwangunanna, masarakat baheula merhatikeun:
+Kaayaan lingkungan.
+Kanyamanan tempat cicing.
+Kasaluyuan jeung alam.
+Gotong royong dina kahirupan masarakat.`
+                },
+                {
+                    type: "text",
+                    text: `4. Kampung Adat Sunda
+    Kampung adat nyaéta hiji wewengkon padumukan anu masih ngajaga tradisi, aturan, jeung kabiasaan karuhunna.
+Masarakat kampung adat biasana masih ngalaksanakeun rupa-rupa kagiatan adat sarta ngajaga hubungan anu hadé jeung lingkungan alam.`
+                },
+                {
+                    type: "text",
+                    text: `5. Warisan Budaya Sunda
+    Aksara Sunda, imah adat, jeung kampung adat mangrupa bagian tina warisan budaya anu kudu dipiara.
+Cara ngamumulé budaya bisa dilakukeun ku:
+Diajar jeung ngagunakeun basa Sunda.
+Mikawanoh aksara Sunda.
+Ngajaga kasenian tradisional.
+Ngahargaan adat istiadat.
+Ngenalkeun budaya Sunda ka generasi ngora.`
+                },
             ]
         },]
     }

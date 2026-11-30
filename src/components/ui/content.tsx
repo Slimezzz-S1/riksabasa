@@ -1,6 +1,6 @@
-// components/material/content-block.tsx
 import { Image, ImageSource, StyleSheet, View } from "react-native"
 import { ThemedText } from "@/components/themed-text"
+import { useState } from "react"
 
 export interface TextContent {
 	type : "text"
@@ -20,17 +20,32 @@ function TextBlock({ text } : Pick<TextContent, "text">) {
 }
 
 function ImageBlock({ source, text } : Pick<ImageContent, "source" | "text">) {
-	return (
-		<View style={styles.imageBlock}>
-			<Image source={source} style={styles.image} accessibilityLabel={text} />
+    const [width, setWidth] = useState(0)
 
-			{text && (
-				<ThemedText style={styles.caption}>
-					{text}
-				</ThemedText>
-			)}
-		</View>
-	)
+    const resolved = Image.resolveAssetSource(source)
+    const ratio = resolved?.width && resolved?.height
+        ? resolved.width / resolved.height
+        : 16 / 9
+
+    return (
+        <View
+            style={styles.imageBlock}
+            onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+        >
+            <Image
+                source={source}
+                style={[styles.image, { height: width / ratio }]}
+                resizeMode="contain"
+                accessibilityLabel={text}
+            />
+
+            {text && (
+                <ThemedText style={styles.caption}>
+                    {text}
+                </ThemedText>
+            )}
+        </View>
+    )
 }
 
 export default function ContentBlock({ content } : { content : Content }) {
@@ -43,7 +58,15 @@ export default function ContentBlock({ content } : { content : Content }) {
 }
 
 const styles = StyleSheet.create({
-	imageBlock : { gap : 8 },
-	image : { width : "100%", aspectRatio : 16 / 9, borderRadius : 12 },
-	caption : { opacity : 0.7 },
+    imageBlock : {
+        width : "100%",
+        alignSelf : "stretch",
+        gap : 8,
+    },
+    image : {
+        width : "100%",
+        borderRadius : 12,
+        resizeMode : "contain",
+    },
+    caption : { opacity : 0.7 },
 })
