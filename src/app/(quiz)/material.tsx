@@ -5,7 +5,6 @@ import Screen from "@/components/ui/screen"
 import { materialsData, names, questionsData } from "@/constants/data"
 import { Category, Difficulty } from "@/constants/types"
 import { useLocalSearchParams } from "expo-router"
-import { Text, View } from "react-native"
 
 export default function MaterialScreen() {
     const { category, difficulty } = useLocalSearchParams<{

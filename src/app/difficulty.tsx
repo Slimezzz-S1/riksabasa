@@ -74,7 +74,7 @@ export default function DifficultyScreen() {
         <Screen>
             <HeroBanner text={`${title}\nPilih level yang kamu ingin pelajari`} />
 
-            <Select text="pilih level" options={options} />
+            <Select text="Pilih level" options={options} />
         </Screen>
     )
 }

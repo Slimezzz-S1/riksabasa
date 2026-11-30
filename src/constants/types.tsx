@@ -1,9 +1,12 @@
 import { ImageSource } from "react-native"
+import { questionsData } from "./data"
+import { OptionProps } from "@/components/ui/select"
 
-export const categories = ["bahasa-indonesia", "bahasa-sunda", "sastra-indonesia"] as const
+// export const categories = ["bahasa-indonesia", "bahasa-sunda", "sastra-indonesia"] as const
 export const difficulties = ["easy", "intermediate", "medium", "hard", "expert"] as const
 
-export type Category = typeof categories[number]
+// export type Category = typeof categories[number]
+export type Category = keyof typeof questionsData
 export type Difficulty = typeof difficulties[number]
 export type ContentType = "text" | "image"
 export type QuestionsData = {
@@ -26,9 +29,6 @@ export interface TextContent {
 	type : "text"
 	text : string
 }
-
-
-///
 
 export type Content = TextContent | ImageContent
 
@@ -55,3 +55,9 @@ export type MaterialDataProps = {
         [D in Difficulty]: MaterialProps[]
     }
 }
+
+export type MaterialCategoryOptionsData = Omit<OptionProps, "description">[]
+
+export type indexCategoryOptionsData = OptionProps[]
+
+export type DetailedMaterialOptionsData = Omit<OptionProps, "imageUrl">[]

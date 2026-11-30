@@ -3,8 +3,8 @@ import { ThemedView } from "@/components/themed-view"
 import { Image, StyleSheet, View } from "react-native"
 import { Colors } from "./theme"
 import { CarouselItemProps } from "@/components/ui/hero-carousel"
-import { categories, Category, Content, Difficulty, MaterialDataProps, QuestionsData } from "./types"
-import { OptionProps } from "@/components/ui/select"
+import { Category, Difficulty, indexCategoryOptionsData, MaterialCategoryOptionsData, MaterialDataProps } from "./types"
+import HeroBanner from "@/components/ui/hero-banner"
 
 const styles = StyleSheet.create({
     root: {
@@ -47,41 +47,17 @@ const styles = StyleSheet.create({
     },
 })
 
-export const indexItems: CarouselItemProps[] = [
+export const carouselItems: CarouselItemProps[] = [
     {
         id: "1",
         element: (
-            <ThemedView style={styles.root}>
-                <Image source={require("@/assets/index/hero-background.jpeg")} style={styles.background} />
-
-                <View style={styles.TextWrapper}>
-                    <ThemedText style={styles.text}>
-                        {"Uji Kemampuan Bahasa,\nLestarikan Sastra dan Budaya"}
-                    </ThemedText>
-                </View>
-
-                <View style={styles.imageWrapper}>
-                    <Image source={require("@/assets/index/student.png")} style={styles.image} />
-                </View>
-            </ThemedView>
+            <HeroBanner text={"Uji Kemampuan Bahasa,\nLestarikan Sastra dan Budaya"} imageSource={require("@/assets/index/student.png")} />
         )
     },
     {
         id: "2",
         element: (
-            <ThemedView style={styles.root}>
-                <Image source={require("@/assets/index/hero-background.jpeg")} style={styles.background} />
-
-                <View style={styles.TextWrapper}>
-                    <ThemedText style={styles.text}>
-                        {"Lorem ipsum dolor sit elit. Dolor consectetur."}
-                    </ThemedText>
-                </View>
-
-                <View style={styles.imageWrapper}>
-                    <Image source={require("@/assets/index/student.png")} style={styles.image} />
-                </View>
-            </ThemedView>
+            <HeroBanner text="Marilah kita merawat dan mencintai budaya dan bahasa" imageSource={require("@/assets/index/student.png")} />
         )
     },
 ]
@@ -105,7 +81,7 @@ export const names: Record<Difficulty | Category, string> = {
     "expert": "Sangat Sulit"
 }
 
-export const questionsData: QuestionsData = {
+export const questionsData = {
     "bahasa-indonesia": {
         easy: {
             questions: [
@@ -2065,7 +2041,7 @@ export const questionsData: QuestionsData = {
     },
 }
 
-export const materialsData: MaterialDataProps = {
+export const materialsData : MaterialDataProps = {
     "bahasa-indonesia": {
         easy: [
             {
@@ -2122,7 +2098,7 @@ export const materialsData: MaterialDataProps = {
                     {
                         type: "text",
                         text: `Kata keterangan waktu adalah kata yang menjelaskan kapan suatu kegiatan atau peristiwa terjadi.
-                        contoh: kemarin, sekarang, besok, tadi, malam ini.`,
+contoh: kemarin, sekarang, besok, tadi, malam ini.`,
                     },
 
                 ]
@@ -2235,3 +2211,75 @@ export const materialsData: MaterialDataProps = {
         },]
     }
 }
+
+export const indexCategoryOptions: indexCategoryOptionsData = [
+    {
+        title: "Bahasa Indonesia",
+        description: "tata bahasa, EYD, dan kosakata baku",
+        url: {
+            pathname: "/difficulty",
+            params: {
+                category: "bahasa-indonesia",
+                title: "Bahasa Indonesia"
+            }
+        },
+        imageUrl: require("@/assets/categories/bahasa-indonesia.jpeg")
+    },
+    {
+        title: "Bahasa Sunda",
+        description: "Undak-usuk basa, babasan, dan aksara",
+        url: {
+            pathname: "/difficulty",
+            params: {
+                category: "bahasa-sunda",
+                title: "Bahasa Sunda"
+            }
+        },
+        imageUrl: require("@/assets/categories/bahasa-sunda.jpeg")
+    },
+    {
+        title: "Sastra indonesia",
+        description: "Apresiasi puisi, prosa, dan majas",
+        url: {
+            pathname: "/difficulty",
+            params: {
+                category: "sastra-indonesia",
+                title: "Sastra Indonesia"
+            }
+        },
+        imageUrl: require("@/assets/categories/sastra-indonesia.jpeg")
+    },
+]
+
+export const materialCategoryOptions: MaterialCategoryOptionsData = [
+    {
+        title: "Bahasa Indonesia",
+        url: {
+            pathname: "/materials",
+            params: {
+                category: "bahasa-indonesia",
+            }
+        },
+        imageUrl: require("@/assets/categories/bahasa-indonesia.jpeg")
+    },
+    {
+        title: "Bahasa Sunda",
+        url: {
+            pathname: "/materials",
+            params: {
+                category: "bahasa-sunda",
+            }
+        },
+        imageUrl: require("@/assets/categories/bahasa-sunda.jpeg")
+    },
+    {
+        title: "Sastra indonesia",
+        url: {
+            pathname: "/materials",
+            params: {
+                category: "sastra-indonesia",
+            }
+        },
+        imageUrl: require("@/assets/categories/sastra-indonesia.jpeg")
+    },
+]
