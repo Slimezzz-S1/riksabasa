@@ -62,11 +62,13 @@ function QuizContent({ questions, category, difficulty } : QuizContentProps) {
 	const router = useRouter()
 	const [index, setIndex] = useState(0)
 	const [pickedAnswer, setPickedAnswer] = useState<(number | null)[]>(() => questions.map(() => null))
+	
 	const [finished, setFinished] = useState(false)
-
+	
 	const allAnswered = pickedAnswer.every((p) => p !== null)
 
 	const pick = (answerIndex: number) => setPickedAnswer((prev) => prev.map((p, i) => (i === index ? answerIndex : p)))
+
 
   	const score = pickedAnswer.filter((p, i) => p === questions[i].correctAnswer).length;
 
@@ -163,18 +165,18 @@ function QuizScreenQuestion({ questions, currentQuestionIndex, onFinish, allAnsw
 						disabled={!allAnswered}
 						onPress={onFinish}
 					>
-					<ThemedText style={styles.primaryText}>
-						Finish
-					</ThemedText>
+						<ThemedText style={styles.primaryText}>
+							Finish
+						</ThemedText>
 					</Pressable>
 				) : (
 					<Pressable
 						style={styles.primary}
 						onPress={onNextQuestion}
 					>
-					<ThemedText style={styles.primaryText}>
-						Next
-					</ThemedText>
+						<ThemedText style={styles.primaryText}>
+							Next
+						</ThemedText>
 					</Pressable>
 				)}
 			</View>

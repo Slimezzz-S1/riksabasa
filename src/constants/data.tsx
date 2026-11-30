@@ -1,51 +1,6 @@
-import { ThemedText } from "@/components/themed-text"
-import { ThemedView } from "@/components/themed-view"
-import { Image, StyleSheet, View } from "react-native"
-import { Colors } from "./theme"
 import { CarouselItemProps } from "@/components/ui/hero-carousel"
 import { Category, Difficulty, indexCategoryOptionsData, MaterialCategoryOptionsData, MaterialDataProps } from "./types"
 import HeroBanner from "@/components/ui/hero-banner"
-
-const styles = StyleSheet.create({
-    root: {
-        width: "100%",
-        height: "100%",
-        backgroundColor: Colors.light.accentColor,
-        padding: 24,
-        paddingBottom: 0,
-        borderRadius: 20,
-        flexDirection: "row",
-        justifyContent: "space-between",
-        overflow: "hidden"
-    },
-    TextWrapper: {
-        justifyContent: "center",
-        width: "50%",
-    },
-    text: {
-        color: "white",
-        fontSize: 24,
-        lineHeight: 30 * 1.15
-    },
-    background: {
-        position: "absolute",
-        top: 0,
-        left: "-50%",
-        resizeMode: "contain",
-    },
-    imageWrapper: {
-        width: 200,
-        height: "100%",
-        overflow: "hidden",
-    },
-    image: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        width: "100%",
-        aspectRatio: 2 / 3,
-    },
-})
 
 export const carouselItems: CarouselItemProps[] = [
     {

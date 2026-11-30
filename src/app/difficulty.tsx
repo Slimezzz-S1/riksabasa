@@ -1,12 +1,14 @@
-import { ThemedView } from "@/components/themed-view"
 import HeroBanner from "@/components/ui/hero-banner"
 import Screen from "@/components/ui/screen"
 import Select, { OptionProps } from "@/components/ui/select"
+import { names } from "@/constants/data"
+import { Category } from "@/constants/types"
 import { useLocalSearchParams } from "expo-router"
-import { StyleSheet} from "react-native"
 
 export default function DifficultyScreen() {
-    const { category, title } = useLocalSearchParams<{ category: string, title : string }>()
+    const { category } = useLocalSearchParams<{
+        category: Category
+    }>()
 
     const options: OptionProps[] = [
         {
@@ -73,7 +75,7 @@ export default function DifficultyScreen() {
 
     return (
         <Screen>
-            <HeroBanner text={`${title}\nPilih level yang kamu ingin pelajari`} />
+            <HeroBanner text={`${names[category]}\nPilih level yang kamu ingin pelajari`} />
 
             <Select text="Pilih level" options={options} />
         </Screen>

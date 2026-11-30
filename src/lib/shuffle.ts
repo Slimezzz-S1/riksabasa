@@ -14,6 +14,7 @@ export function shuffle<T>(array : readonly T[]) : T[] {
 
 	return tmp
 }
+
 export function shuffleAnswers(q: Question): Question {
 	const order = q.answers.map((_, i) => i);
 
@@ -29,3 +30,4 @@ export function shuffleAnswers(q: Question): Question {
 		correctAnswer: order.indexOf(q.correctAnswer),
 	}
 }
+
