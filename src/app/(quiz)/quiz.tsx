@@ -1,13 +1,15 @@
 import { ThemedText } from "@/components/themed-text"
 import { ThemedView } from "@/components/themed-view"
 import BulletResult from "@/components/ui/bullet-result"
-import { questionsAmount, questionsData } from "@/constants/data"
+import { names, questionsAmount, questionsData } from "@/constants/data"
 import { Colors } from "@/constants/theme"
-import type { Category, Difficulty, Question, Quiz } from "@/constants/types"
+import { categories, type Category, type Difficulty, type Question, type Quiz } from "@/constants/types"
 import { shuffleAnswers, shuffle } from "@/lib/shuffle"
 import { Stack, useLocalSearchParams, useRouter } from "expo-router"
 import { useState } from "react"
 import { Pressable, ScrollView, StyleSheet, View, Text } from "react-native"
+import Screen from "@/components/ui/screen"
+import RouteButton from "@/components/ui/route-button"
 
 export default function QuizScreen() {
 	const { category, difficulty } = useLocalSearchParams<{
@@ -46,15 +48,17 @@ export default function QuizScreen() {
 	}
 
 	return (
-		<QuizContent questions={questions} />
+		<QuizContent questions={questions} category={category} difficulty={difficulty} />
 	)
 }
 
 interface QuizContentProps {
 	questions : Question[]
+	category : Category
+	difficulty : Difficulty
 }
 
-function QuizContent({ questions } : QuizContentProps) {
+function QuizContent({ questions, category, difficulty } : QuizContentProps) {
 	const router = useRouter()
 	const [index, setIndex] = useState(0)
 	const [pickedAnswer, setPickedAnswer] = useState<(number | null)[]>(() => questions.map(() => null))
@@ -77,23 +81,23 @@ function QuizContent({ questions } : QuizContentProps) {
 		}))
 
 		return (
-			<ThemedView style={styles.root}>
-				<Stack.Screen options={{ title: "Results", headerBackVisible: false }} />
+			<Screen title="Hasil">
+				<ThemedText style={styles.resultQuiz}>
+					{names[category] + " - " + names[difficulty]}
+				</ThemedText>
 
-				<ScrollView contentContainerStyle={styles.container}>
-					<ThemedText style={styles.score}>
-						{score} / {questions.length}
+				<ThemedText style={styles.score}>
+					{score} / {questions.length}
+				</ThemedText>
+
+				<BulletResult answers={bulletAnswers} />
+
+				<Pressable style={styles.primary} onPress={() => router.dismiss(2)}>
+					<ThemedText style={styles.primaryText}>
+						Selesai
 					</ThemedText>
-
-					<BulletResult answers={bulletAnswers} />
-
-					<Pressable style={styles.primary} onPress={() => router.back()}>
-						<ThemedText style={styles.primaryText}>
-							Done
-						</ThemedText>
-					</Pressable>
-				</ScrollView>
-			</ThemedView>
+				</Pressable>
+			</Screen>
 		)
 	}
 
@@ -109,6 +113,8 @@ function QuizContent({ questions } : QuizContentProps) {
 			onPreviousQuestion={() => setIndex(prev => prev - 1)}
 			onPickAnswer={(i) => pick(i)}
 			pickedAnswer={pickedAnswer}
+			category={category}
+			difficulty={difficulty}
 		/>
 	)
 }
@@ -122,28 +128,27 @@ interface QuizScreenQuestionProps {
 	pickedAnswer : (number | null)[]
 	onNextQuestion : () => void
 	onPreviousQuestion : () => void
+	category : Category
+	difficulty : Difficulty
 }
 
-function QuizScreenQuestion({ questions, currentQuestionIndex, onFinish, allAnswered, onPickAnswer, pickedAnswer, onNextQuestion, onPreviousQuestion } : QuizScreenQuestionProps) {
+function QuizScreenQuestion({ questions, currentQuestionIndex, onFinish, allAnswered, onPickAnswer, pickedAnswer, onNextQuestion, onPreviousQuestion, category, difficulty } : QuizScreenQuestionProps) {
 	const currentQuestion = questions[currentQuestionIndex]
 	const isLast = currentQuestionIndex === questions.length - 1
 
 	return (
-		<ThemedView style={styles.root}>
-			<Stack.Screen />
-
+		<Screen title={names[category] + " - " + names[difficulty]}>
 			<ProgressHeader currentQuestion={currentQuestionIndex + 1} questionLength={questions.length} />
 
-			<ScrollView contentContainerStyle={styles.container}>
-				<ThemedView style={styles.questionWrapper}>
-					<ThemedText style={styles.question}>
-						{currentQuestion.question}
-					</ThemedText>
-				</ThemedView>
+			<ThemedView style={styles.questionWrapper}>
+				<ThemedText style={styles.question}>
+					{currentQuestion.question}
+				</ThemedText>
+			</ThemedView>
 
-				<AnswerChoices answers={currentQuestion.answers} onPickAnswer={onPickAnswer} pickedAnswer={pickedAnswer[currentQuestionIndex]} />
+			<AnswerChoices answers={currentQuestion.answers} onPickAnswer={onPickAnswer} pickedAnswer={pickedAnswer[currentQuestionIndex]} />
 
-				<View style={styles.navRow}>
+			<View style={styles.navRow}>
 				<Pressable
 					style={[styles.secondary, currentQuestionIndex === 0 && styles.disabled]}
 					disabled={currentQuestionIndex === 0}
@@ -174,9 +179,8 @@ function QuizScreenQuestion({ questions, currentQuestionIndex, onFinish, allAnsw
 					</ThemedText>
 					</Pressable>
 				)}
-				</View>
-			</ScrollView>
-		</ThemedView>
+			</View>
+		</Screen>
 	)
 }
 
@@ -346,7 +350,8 @@ const styles = StyleSheet.create({
 		fontSize: 48,
 		fontWeight: "bold",
 		textAlign: "center",
-		marginVertical: 24
+		marginVertical: 24,
+		lineHeight : 48 * 1.25
 	},
 	reviewItem: {
 		gap: 4,
@@ -355,4 +360,9 @@ const styles = StyleSheet.create({
 	reviewQuestion: {
 		fontWeight: "600"
 	},
+	resultQuiz : {
+		fontWeight : "bold",
+		fontSize : 24,
+		textAlign : "center"
+	}
 })

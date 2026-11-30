@@ -7,30 +7,30 @@ import { Category, Difficulty, QuestionsData } from "./types"
 import { OptionProps } from "@/components/ui/select"
 
 const styles = StyleSheet.create({
-    root : {
-        width : "100%",
-        height : "100%",
-        backgroundColor : Colors.light.accentColor,
-        padding : 24,
-        paddingBottom : 0,
-        borderRadius : 20,
-        flexDirection : "row",
-        justifyContent : "space-between",
-        overflow : "hidden"
+    root: {
+        width: "100%",
+        height: "100%",
+        backgroundColor: Colors.light.accentColor,
+        padding: 24,
+        paddingBottom: 0,
+        borderRadius: 20,
+        flexDirection: "row",
+        justifyContent: "space-between",
+        overflow: "hidden"
     },
-    TextWrapper : {
-        justifyContent : "center",
-        width : "50%",
+    TextWrapper: {
+        justifyContent: "center",
+        width: "50%",
     },
-    text : {
-        color : "white",
-        fontSize : 24,
-        lineHeight : 30 * 1.15
+    text: {
+        color: "white",
+        fontSize: 24,
+        lineHeight: 30 * 1.15
     },
     background: {
         position: "absolute",
         top: 0,
-        left : "-50%",
+        left: "-50%",
         resizeMode: "contain",
     },
     imageWrapper: {
@@ -47,10 +47,10 @@ const styles = StyleSheet.create({
     },
 })
 
-export const indexItems : CarouselItemProps[] = [
+export const indexItems: CarouselItemProps[] = [
     {
-        id : "1",
-        element : (
+        id: "1",
+        element: (
             <ThemedView style={styles.root}>
                 <Image source={require("@/assets/index/hero-background.jpeg")} style={styles.background} />
 
@@ -67,8 +67,8 @@ export const indexItems : CarouselItemProps[] = [
         )
     },
     {
-        id : "2",
-        element : (
+        id: "2",
+        element: (
             <ThemedView style={styles.root}>
                 <Image source={require("@/assets/index/hero-background.jpeg")} style={styles.background} />
 
@@ -86,21 +86,32 @@ export const indexItems : CarouselItemProps[] = [
     },
 ]
 
-export const questionsAmount : Record<Difficulty, number> = {
-    "easy" : 5,
-    "intermediate" : 7,
-    "medium" : 10,
-    "hard" : 13,
-    "expert" : 15
+export const questionsAmount: Record<Difficulty, number> = {
+    "easy": 5,
+    "intermediate": 7,
+    "medium": 10,
+    "hard": 13,
+    "expert": 15
 }
 
-export const questionsData : QuestionsData = {
-    "bahasa-indonesia":  {
-        easy : {
-            material : [
+export const names : Record<Difficulty | Category, string> = {
+    "bahasa-indonesia" : "Bahasa Indonesia",
+    "bahasa-sunda" : "Bahasa Sunda",
+    "sastra-indonesia" : "Sastra Indonesia",
+    "easy" : "Mudah",
+    "intermediate" : "Menengah",
+    "medium" : "Medium",
+    "hard" : "Sulit",
+    "expert" : "Sangat Sulit"
+}
+
+export const questionsData: QuestionsData = {
+    "bahasa-indonesia": {
+        easy: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Kata baku yang tepat adalah?",
                     answers: ["Resiko", "Ijin", "Aktivitas", "Apotik"],
@@ -179,11 +190,11 @@ export const questionsData : QuestionsData = {
                 },
             ],
         },
-        intermediate : {
-            material : [
+        intermediate: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Penulisan kata depan yang benar adalah",
                     answers: ["adik bermain di lapangan", "Buku disimpan di lemari", "Ayah bekerja di rumah", "Mereka tinggal di bandung"],
@@ -296,11 +307,11 @@ export const questionsData : QuestionsData = {
                 },
             ],
         },
-        medium : {
-            material : [
+        medium: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Kalimat yang paling efektif adalah",
                     answers: ["Para siswa semuanya berkumpul bersama di aula", "Siswa berkumpul di aula", "Semua siswa-siswa berkumpul di aula", "Siswa-siswa semuanya bersama berkumpul"],
@@ -352,97 +363,97 @@ export const questionsData : QuestionsData = {
                     correctAnswer: 1,
                 },
                 {
-                question: "Kata yang memiliki makna sama dengan relevan adalah ...",
-                answers: ["Berkaitan", "Bertentangan", "Terpisah", "Terabaikan"],
-                correctAnswer: 0,
+                    question: "Kata yang memiliki makna sama dengan relevan adalah ...",
+                    answers: ["Berkaitan", "Bertentangan", "Terpisah", "Terabaikan"],
+                    correctAnswer: 0,
                 },
                 {
-                question: "Kalimat yang menggunakan kata berimbuhan secara tepat adalah ...",
-                answers: [
-                    "Petugas mengkoordinir kegiatan tersebut.",
-                    "Petugas mengoordinasikan kegiatan tersebut.",
-                    "Petugas koordinasikan kegiatan tersebut.",
-                    "Petugas mengkoordinasikan kegiatan tersebut."
-                ],
-                correctAnswer: 1,
-                },
-                {
-                question: "Makna kata sporadis adalah ...",
-                answers: [
-                    "Teratur dan berkelanjutan",
-                    "Terjadi secara merata",
-                    "Terjadi sesekali atau tidak teratur",
-                    "Dilakukan secara bersama-sama"
-                ],
-                correctAnswer: 2,
-                },
-                {
-                question: "Kalimat yang menggunakan majas litotes adalah ...",
-                answers: [
-                    "Silakan mampir ke gubuk sederhana kami.",
-                    "Suaranya menggelegar hingga seluruh ruangan.",
-                    "Langit menangis sepanjang malam.",
-                    "Ia berlari secepat kilat."
-                ],
-                correctAnswer: 0,
-                },
-                {
-                question: "Kata yang memiliki makna berlawanan dengan ekspansif adalah ...",
-                answers: ["Meluas", "Berkembang", "Menyebar", "Menyempit"],
-                correctAnswer: 3,
-                },
-                {
-                question: "Kalimat yang menggunakan konjungsi konsesif adalah ...",
-                answers: [
-                    "Ia tetap mengikuti lomba sekalipun sedang kurang sehat.",
-                    "Ia mengikuti lomba karena ingin menang.",
-                    "Ia mengikuti lomba agar mendapat pengalaman.",
-                    "Ia mengikuti lomba setelah mendaftar."
-                ],
-                correctAnswer: 0,
-                },
-                {
-                question: "Kata yang memiliki makna sama dengan akumulasi adalah ...",
-                answers: ["Pembagian", "Penumpukan", "Pengurangan", "Pemisahan"],
-                correctAnswer: 1,
-                },
-                {
-                question: "Kalimat yang menggunakan kata berpasangan secara tepat adalah ...",
-                answers: [
-                    "Baik guru atau siswa harus mematuhi aturan.",
-                    "Baik guru maupun siswa harus mematuhi aturan.",
-                    "Baik guru serta maupun siswa harus mematuhi aturan.",
-                    "Baik guru dan maupun siswa harus mematuhi aturan."
-                ],
-                correctAnswer: 1,
-                },
-                {
-                question: "Makna kata distorsi adalah ...",
-                answers: [
-                    "Penyempurnaan",
-                    "Penguatan",
-                    "Penyimpangan atau perubahan bentuk",
-                    "Penyesuaian yang tepat"
-                ],
-                correctAnswer: 2,
-                },
-                {
-                question: "Kalimat yang memiliki penggunaan kata paling tepat adalah ...",
-                answers: [
-                    "Pendapat itu dapat dikonfirmasi melalui sumber terpercaya.",
-                    "Pendapat itu dapat dikonfirmasikan melalui sumber terpercaya.",
-                    "Pendapat itu dapat mengkonfirmasi melalui sumber terpercaya.",
-                    "Pendapat itu dapat konfirmasi melalui sumber terpercaya."
-                ],
-                correctAnswer: 0,
-                },
+                    question: "Kalimat yang menggunakan kata berimbuhan secara tepat adalah ...",
+                    answers: [
+                        "Petugas mengkoordinir kegiatan tersebut.",
+                        "Petugas mengoordinasikan kegiatan tersebut.",
+                        "Petugas koordinasikan kegiatan tersebut.",
+                        "Petugas mengkoordinasikan kegiatan tersebut."
                     ],
+                    correctAnswer: 1,
                 },
-            hard : {
-             material : [
+                {
+                    question: "Makna kata sporadis adalah ...",
+                    answers: [
+                        "Teratur dan berkelanjutan",
+                        "Terjadi secara merata",
+                        "Terjadi sesekali atau tidak teratur",
+                        "Dilakukan secara bersama-sama"
+                    ],
+                    correctAnswer: 2,
+                },
+                {
+                    question: "Kalimat yang menggunakan majas litotes adalah ...",
+                    answers: [
+                        "Silakan mampir ke gubuk sederhana kami.",
+                        "Suaranya menggelegar hingga seluruh ruangan.",
+                        "Langit menangis sepanjang malam.",
+                        "Ia berlari secepat kilat."
+                    ],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kata yang memiliki makna berlawanan dengan ekspansif adalah ...",
+                    answers: ["Meluas", "Berkembang", "Menyebar", "Menyempit"],
+                    correctAnswer: 3,
+                },
+                {
+                    question: "Kalimat yang menggunakan konjungsi konsesif adalah ...",
+                    answers: [
+                        "Ia tetap mengikuti lomba sekalipun sedang kurang sehat.",
+                        "Ia mengikuti lomba karena ingin menang.",
+                        "Ia mengikuti lomba agar mendapat pengalaman.",
+                        "Ia mengikuti lomba setelah mendaftar."
+                    ],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kata yang memiliki makna sama dengan akumulasi adalah ...",
+                    answers: ["Pembagian", "Penumpukan", "Pengurangan", "Pemisahan"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Kalimat yang menggunakan kata berpasangan secara tepat adalah ...",
+                    answers: [
+                        "Baik guru atau siswa harus mematuhi aturan.",
+                        "Baik guru maupun siswa harus mematuhi aturan.",
+                        "Baik guru serta maupun siswa harus mematuhi aturan.",
+                        "Baik guru dan maupun siswa harus mematuhi aturan."
+                    ],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Makna kata distorsi adalah ...",
+                    answers: [
+                        "Penyempurnaan",
+                        "Penguatan",
+                        "Penyimpangan atau perubahan bentuk",
+                        "Penyesuaian yang tepat"
+                    ],
+                    correctAnswer: 2,
+                },
+                {
+                    question: "Kalimat yang memiliki penggunaan kata paling tepat adalah ...",
+                    answers: [
+                        "Pendapat itu dapat dikonfirmasi melalui sumber terpercaya.",
+                        "Pendapat itu dapat dikonfirmasikan melalui sumber terpercaya.",
+                        "Pendapat itu dapat mengkonfirmasi melalui sumber terpercaya.",
+                        "Pendapat itu dapat konfirmasi melalui sumber terpercaya."
+                    ],
+                    correctAnswer: 0,
+                },
+            ],
+        },
+        hard: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Kalimat yang mengandung ambiguitas adalah",
                     answers: ["Siswa membaca buku di perpustakaan", "Ibu membeli buah di pasr", "Dita melihat pria dengan teropong", "Ayah menanam pohon di kalaman"],
@@ -463,32 +474,32 @@ export const questionsData : QuestionsData = {
                     answers: ["Suaranya terdengar lembut", "Aku menunggumu selama seribu tahun", "Ia berjalan menuju rumah", "Matahari terbitpagi ini"],
                     correctAnswer: 1,
                 },
-                {   
+                {
                     question: "Kata kontemporer memiliki makna",
                     answers: ["Kuno", "Masa lampau", "Masa kini", "Tradisional"],
                     correctAnswer: 2,
                 },
-                {   
+                {
                     question: "Kalimat yang benar secara struktur adalah",
                     answers: ["karena ia terlambat sehingga tidak mengikuti ujian", "Ia terlambat, sehingga gidak mengikuti ujian", "Karena terlambat, ia tiadk mengikuti ujian", "Ia karena terlambat tidak mengikuti ujian sehingga"],
                     correctAnswer: 2,
                 },
-                {   
+                {
                     question: "Penulisan tanda titik dua yang benar adalah",
                     answers: ["ia membawa : buku, pensil, dan penghapus", "Ia membawa beberapa alat tulis : Buku, pensil dan penghapus", "Ia : membawa buku, pensil, dan penghapus", "Ia membawa buku : Pensil : dan penghapus"],
                     correctAnswer: 1,
                 },
-                {   
+                {
                     question: "Kata efisien memiliki makna ",
                     answers: ["Menghabiskan banyak sumber daya ", "berhasil tanpatujuan", "menghasilkan sesuatu dengan tepat dan tidak membuang sumber daya", "Tidak teratur"],
                     correctAnswer: 2,
                 },
-                {   
+                {
                     question: "Kalimat yang mengandung kesalahan penggunaan imbuhan adalah",
                     answers: ["mereka mempelajari materi tersebut", "Ia megkritik hasil pekerjaan", "guru mensosialisaikan atyran sekolah", "ibu mengkonsumsi makanan sehat"],
                     correctAnswer: 3,
                 },
-                {   
+                {
                     question: 'Perbaikan kalimat "Bagi siswa yang terlambat harap melapor" agar lebih efektif adalah',
                     answers: ["Bagi siswa yang terlambat harap melapor", "Siswa yang terlambat diharapkan melapor", "untuk siswa terlambat harap melapor", "Siswa terlambat bagi harap melapo"],
                     correctAnswer: 1,
@@ -509,107 +520,107 @@ export const questionsData : QuestionsData = {
                     correctAnswer: 2,
                 },
                 {
-                question: "Kalimat yang mengandung ketidaktepatan pemilihan diksi adalah ...",
-                answers: [
-                    "Peneliti mengumpulkan data melalui wawancara.",
-                    "Siswa menyusun laporan berdasarkan hasil pengamatan.",
-                    "Narasumber memberikan jawaban yang sangat aktual terhadap pertanyaan sejarah masa lalu.",
-                    "Pihak sekolah menyampaikan pengumuman secara tertulis."
-                ],
-                correctAnswer: 2,
+                    question: "Kalimat yang mengandung ketidaktepatan pemilihan diksi adalah ...",
+                    answers: [
+                        "Peneliti mengumpulkan data melalui wawancara.",
+                        "Siswa menyusun laporan berdasarkan hasil pengamatan.",
+                        "Narasumber memberikan jawaban yang sangat aktual terhadap pertanyaan sejarah masa lalu.",
+                        "Pihak sekolah menyampaikan pengumuman secara tertulis."
+                    ],
+                    correctAnswer: 2,
                 },
                 {
-                question: "Makna kata tendensius adalah ...",
-                answers: [
-                    "Netral dan tidak memihak.",
-                    "Cenderung memihak atau mengarahkan pada pandangan tertentu.",
-                    "Berdasarkan fakta yang lengkap.",
-                    "Bersifat terbuka terhadap semua pendapat."
-                ],
-                correctAnswer: 1,
+                    question: "Makna kata tendensius adalah ...",
+                    answers: [
+                        "Netral dan tidak memihak.",
+                        "Cenderung memihak atau mengarahkan pada pandangan tertentu.",
+                        "Berdasarkan fakta yang lengkap.",
+                        "Bersifat terbuka terhadap semua pendapat."
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: "Kalimat yang paling tepat dari segi penggunaan diksi adalah ...",
-                answers: [
-                    "Para ahli memberikan masukan untuk mengoreksi kekurangan program tersebut.",
-                    "Para ahli memberikan masukan untuk memperbaiki kekurangan program tersebut.",
-                    "Para ahli memberikan masukan untuk membenarkan kekurangan program tersebut.",
-                    "Para ahli memberikan masukan untuk menyalahkan kekurangan program tersebut."
-                ],
-                correctAnswer: 1,
+                    question: "Kalimat yang paling tepat dari segi penggunaan diksi adalah ...",
+                    answers: [
+                        "Para ahli memberikan masukan untuk mengoreksi kekurangan program tersebut.",
+                        "Para ahli memberikan masukan untuk memperbaiki kekurangan program tersebut.",
+                        "Para ahli memberikan masukan untuk membenarkan kekurangan program tersebut.",
+                        "Para ahli memberikan masukan untuk menyalahkan kekurangan program tersebut."
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: "Kata yang memiliki makna sama dengan inferensi adalah ...",
-                answers: [
-                    "Kesimpulan yang diperoleh dari penalaran.",
-                    "Pernyataan yang tidak memiliki bukti.",
-                    "Pendapat yang disampaikan secara langsung.",
-                    "Pengamatan tanpa tujuan."
-                ],
-                correctAnswer: 0,
+                    question: "Kata yang memiliki makna sama dengan inferensi adalah ...",
+                    answers: [
+                        "Kesimpulan yang diperoleh dari penalaran.",
+                        "Pernyataan yang tidak memiliki bukti.",
+                        "Pendapat yang disampaikan secara langsung.",
+                        "Pengamatan tanpa tujuan."
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: "Kalimat yang mengandung kesalahan penggunaan kata adalah ...",
-                answers: [
-                "Ia mengemukakan pendapat dalam forum diskusi.",
-                "Kami menelaah dokumen tersebut secara mendalam.",
-                "Mereka mengabsahkan keputusan yang sudah disepakati.",
-                "Pihak sekolah mengimplementasikan kebijakan tersebut."
-                ],
-                correctAnswer: 2,
+                    question: "Kalimat yang mengandung kesalahan penggunaan kata adalah ...",
+                    answers: [
+                        "Ia mengemukakan pendapat dalam forum diskusi.",
+                        "Kami menelaah dokumen tersebut secara mendalam.",
+                        "Mereka mengabsahkan keputusan yang sudah disepakati.",
+                        "Pihak sekolah mengimplementasikan kebijakan tersebut."
+                    ],
+                    correctAnswer: 2,
                 },
                 {
-                question: "Makna kata konvergen adalah ...",
-                answers: [
-                    "Menyebar ke berbagai arah.",
-                    "Mengarah pada titik atau tujuan yang sama.",
-                    "Berjalan tanpa arah.",
-                    "Bertentangan secara menyeluruh."
-                ],
-                correctAnswer: 1,
+                    question: "Makna kata konvergen adalah ...",
+                    answers: [
+                        "Menyebar ke berbagai arah.",
+                        "Mengarah pada titik atau tujuan yang sama.",
+                        "Berjalan tanpa arah.",
+                        "Bertentangan secara menyeluruh."
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: "Kalimat yang memiliki hubungan perbandingan paling tepat adalah ...",
-                answers: [
-                    "Hasil penelitian ini berbeda dengan penelitian sebelumnya.",
-                    "Hasil penelitian ini lebih akurat dibandingkan hasil penelitian sebelumnya.",
-                    "Hasil penelitian ini karena penelitian sebelumnya.",
-                    "Hasil penelitian ini meskipun penelitian sebelumnya."
-                ],
-                correctAnswer: 1,
+                    question: "Kalimat yang memiliki hubungan perbandingan paling tepat adalah ...",
+                    answers: [
+                        "Hasil penelitian ini berbeda dengan penelitian sebelumnya.",
+                        "Hasil penelitian ini lebih akurat dibandingkan hasil penelitian sebelumnya.",
+                        "Hasil penelitian ini karena penelitian sebelumnya.",
+                        "Hasil penelitian ini meskipun penelitian sebelumnya."
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: "Kata yang memiliki makna berlawanan dengan substansial adalah ...",
-                answers: ["Penting", "Pokok", "Mendasar", "Sepele"],
-                correctAnswer: 3,
+                    question: "Kata yang memiliki makna berlawanan dengan substansial adalah ...",
+                    answers: ["Penting", "Pokok", "Mendasar", "Sepele"],
+                    correctAnswer: 3,
                 },
                 {
-                question: "Kalimat yang mengandung kesalahan penggunaan kata penghubung adalah ...",
-                answers: [
-                    "Ia tidak hanya menguasai teori, tetapi juga mampu menerapkannya.",
-                    "Mereka memilih belajar mandiri daripada bergantung pada orang lain.",
-                    "Selain bekerja keras, ia juga menjaga kedisiplinan.",
-                    "Meskipun tugasnya berat, namun ia menyelesaikannya tepat waktu."
-                ],
-                correctAnswer: 3,
+                    question: "Kalimat yang mengandung kesalahan penggunaan kata penghubung adalah ...",
+                    answers: [
+                        "Ia tidak hanya menguasai teori, tetapi juga mampu menerapkannya.",
+                        "Mereka memilih belajar mandiri daripada bergantung pada orang lain.",
+                        "Selain bekerja keras, ia juga menjaga kedisiplinan.",
+                        "Meskipun tugasnya berat, namun ia menyelesaikannya tepat waktu."
+                    ],
+                    correctAnswer: 3,
                 },
                 {
-                question: "Makna kata akuntabel adalah ...",
-                answers: [
-                    "Dapat dipertanggungjawabkan.",
-                    "Mudah dipengaruhi.",
-                    "Tidak memiliki tujuan.",
-                    "Bersifat rahasia."
-                ],
-                correctAnswer: 0,
+                    question: "Makna kata akuntabel adalah ...",
+                    answers: [
+                        "Dapat dipertanggungjawabkan.",
+                        "Mudah dipengaruhi.",
+                        "Tidak memiliki tujuan.",
+                        "Bersifat rahasia."
+                    ],
+                    correctAnswer: 0,
                 },
             ],
         },
-        expert : {
-            material : [
+        expert: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Kalimat yang paling efektif dan sesuai kaidah bahasa indonesia adalah ",
                     answers: ["Berdasarkan hasil penelitian menunjukan bahwa kebiasaan membaca meningkat", "Hasil penelitian menunjukan bahwa kebiasaan membaca meningkat", "Dari hasil penelitian menunjukan kebiasaan membaca meningkat", "Penelitian berdasarkan hasil menunjukan membaca meningkat"],
@@ -694,8 +705,8 @@ export const questionsData : QuestionsData = {
                         "Perubahan tersebut adalah berdampak peningkatan produktivitas."
                     ],
                     correctAnswer: 2,
-                    },
-                    {
+                },
+                {
                     question: "Makna kata eklektik adalah ...",
                     answers: [
                         "Menggunakan satu pendekatan secara mutlak.",
@@ -704,8 +715,8 @@ export const questionsData : QuestionsData = {
                         "Mengikuti pola yang sama tanpa perubahan."
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: "Kalimat yang menunjukkan ketidaktepatan penggunaan kata adalah ...",
                     answers: [
                         "Ia menyimpulkan hasil penelitian berdasarkan data.",
@@ -714,8 +725,8 @@ export const questionsData : QuestionsData = {
                         "Mereka mengkalkulasi perkiraan hasil secara estimasi."
                     ],
                     correctAnswer: 3,
-                    },
-                    {
+                },
+                {
                     question: "Makna kata ambivalen adalah ...",
                     answers: [
                         "Memiliki dua perasaan atau sikap yang bertentangan terhadap sesuatu.",
@@ -724,8 +735,8 @@ export const questionsData : QuestionsData = {
                         "Tidak memiliki pendapat sama sekali."
                     ],
                     correctAnswer: 0,
-                    },
-                    {
+                },
+                {
                     question: "Kalimat yang paling tepat untuk menyatakan pembatasan suatu pendapat adalah ...",
                     answers: [
                         "Semua orang pasti menyetujui hasil tersebut.",
@@ -734,8 +745,8 @@ export const questionsData : QuestionsData = {
                         "Hasil tersebut tidak membutuhkan pertimbangan lain."
                     ],
                     correctAnswer: 2,
-                    },
-                    {
+                },
+                {
                     question: "Kata yang memiliki makna sama dengan mitigasi adalah ...",
                     answers: [
                         "Peningkatan",
@@ -744,8 +755,8 @@ export const questionsData : QuestionsData = {
                         "Penguatan dampak"
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: "Kalimat yang paling tepat berdasarkan kejelasan rujukan kata adalah ...",
                     answers: [
                         "Rina menyerahkan laporan kepada Dita setelah ia selesai mengerjakannya.",
@@ -754,8 +765,8 @@ export const questionsData : QuestionsData = {
                         "Dita menyerahkan Rina laporan setelah selesai mengerjakan."
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: "Makna kata anomali adalah ...",
                     answers: [
                         "Keadaan yang sesuai dengan pola umum.",
@@ -764,8 +775,8 @@ export const questionsData : QuestionsData = {
                         "Kesamaan antara dua keadaan."
                     ],
                     correctAnswer: 2,
-                    },
-                    {
+                },
+                {
                     question: "Kalimat yang paling tepat dalam penggunaan bahasa formal adalah ...",
                     answers: [
                         "Berdasarkan pertimbangan yang matang, keputusan tersebut perlu ditinjau kembali.",
@@ -774,8 +785,8 @@ export const questionsData : QuestionsData = {
                         "Keputusan tersebut berdasarkan pertimbangan yang matang maka ditinjau kembali."
                     ],
                     correctAnswer: 0,
-                    },
-                    {
+                },
+                {
                     question: "Perhatikan kalimat berikut! Keberadaan data yang melimpah tidak serta-merta menjamin ketepatan interpretasi, sebab kualitas analisis turut menentukan validitas kesimpulan. Makna kata interpretasi pada kalimat tersebut adalah ...",
                     answers: [
                         "Pengumpulan informasi secara acak.",
@@ -784,16 +795,16 @@ export const questionsData : QuestionsData = {
                         "Penyajian data tanpa penjelasan."
                     ],
                     correctAnswer: 1,
-                    },
+                },
             ],
         },
     },
-    "bahasa-sunda":  {
-        easy : {
-            material : [
+    "bahasa-sunda": {
+        easy: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: 'Basa Sunda tina kecap "makan" nyaeta...',
                     answers: ["Sare", "Dahar", "Ulin", "Leumpang"],
@@ -819,38 +830,38 @@ export const questionsData : QuestionsData = {
                     answers: ["Ngahaturkeun nuhun", "Menta izin atawa permisi", "Ngajak ulin", "Ngambek"],
                     correctAnswer: 1,
                 },
-                        {
-                            question: 'Kecap basa Sunda tina "Minum" nyaeta...',
-                            answers: ["Nginum","Dahar","Maca","Sare"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: 'Kecap "Sakola" dina bahasa Sunda hartina...',
-                            answers: ["Rumah","Sekolah","Pasar","Kebun"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Lamun papanggih jeung babaturan dina waktu sore, salam anu merenah nyaeta...",
-                            answers: ["Wilujeng wengi","Wilujeng enjing","Wilujeng Sonten","Wilujeng kulem"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: 'Kecap basa Sunda tina "bermain" nyaeta...',
-                            answers: ["Nulis","Ulin","Lumpat","Ngadenge"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: 'Kecap "hapunten" biasana dipake pikeun...',
-                            answers: ["Menta hampura","Ngajak dahar","Ngucapkeun salam","Ngajak indit"],
-                            correctAnswer: 0,
-                        },
+                {
+                    question: 'Kecap basa Sunda tina "Minum" nyaeta...',
+                    answers: ["Nginum", "Dahar", "Maca", "Sare"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: 'Kecap "Sakola" dina bahasa Sunda hartina...',
+                    answers: ["Rumah", "Sekolah", "Pasar", "Kebun"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Lamun papanggih jeung babaturan dina waktu sore, salam anu merenah nyaeta...",
+                    answers: ["Wilujeng wengi", "Wilujeng enjing", "Wilujeng Sonten", "Wilujeng kulem"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: 'Kecap basa Sunda tina "bermain" nyaeta...',
+                    answers: ["Nulis", "Ulin", "Lumpat", "Ngadenge"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: 'Kecap "hapunten" biasana dipake pikeun...',
+                    answers: ["Menta hampura", "Ngajak dahar", "Ngucapkeun salam", "Ngajak indit"],
+                    correctAnswer: 0,
+                },
             ],
         },
-        intermediate : {
-            material : [
+        intermediate: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: 'Basa sunda lemes tina kecap"makan" nyaeta...',
                     answers: ["Neda", "Dahar", "Nyatu", "Ngadahar"],
@@ -886,48 +897,48 @@ export const questionsData : QuestionsData = {
                     answers: ["Sare", "Kulem", "Ulin", "Ngaso"],
                     correctAnswer: 1,
                 },
-                        {
-                            question: "Dina paguneman jeung jalma anu leuwih kolot, ragam basa anu leuwih merenah digunakeun nyaeta...",
-                            answers: ["Basa Kasar","Basa Loma","basa Lemes","Basa Gaul"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: 'Kecap "Tuang" dina basa sunda kaasup kana ragam...',
-                            answers: ["Basa kasar","Basa lemes","Basa loma","Basa sapopoe"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Kecap gaganti jalma kahiji jamak dina basa sunda nyaeta...",
-                            answers: ["Urang","Manehna","Anjeunna","Anjeun"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: 'Dina basa Sunda, kecap "anjeunna" dipake pikeun nyebut...',
-                            answers: ["Jalma kahiji","Jalma kadua","Jalma katilu","Jalma loba"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: "Salah sahiji tujuan ngagunakeun basa lemes nyaeta...",
-                            answers: ["Nembongkeun rasa hormat","Ngabedakeun asal daerah","Ngagampangkeun basa sapopoe","Ngagampangkeun tulisan"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: 'Kecap "Wilujeung wengi" biasana dipake nalika...',
-                            answers: ["Isuk-isuk","Beurang","Sore","Peuting"],
-                            correctAnswer: 3,
-                        },
-                        {
-                            question: "Dina komunikasi basa Sunda, pilihan kecap kudu diperhatikeun dumasar kana...",
-                            answers: ["Warna pakean","Umur jeung hubungan jeung lawan nyarita","Tempat meuli kadaharan","Jenis kaulinan"],
-                            correctAnswer: 1,
-                        },
-            ], 
+                {
+                    question: "Dina paguneman jeung jalma anu leuwih kolot, ragam basa anu leuwih merenah digunakeun nyaeta...",
+                    answers: ["Basa Kasar", "Basa Loma", "basa Lemes", "Basa Gaul"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: 'Kecap "Tuang" dina basa sunda kaasup kana ragam...',
+                    answers: ["Basa kasar", "Basa lemes", "Basa loma", "Basa sapopoe"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Kecap gaganti jalma kahiji jamak dina basa sunda nyaeta...",
+                    answers: ["Urang", "Manehna", "Anjeunna", "Anjeun"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: 'Dina basa Sunda, kecap "anjeunna" dipake pikeun nyebut...',
+                    answers: ["Jalma kahiji", "Jalma kadua", "Jalma katilu", "Jalma loba"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: "Salah sahiji tujuan ngagunakeun basa lemes nyaeta...",
+                    answers: ["Nembongkeun rasa hormat", "Ngabedakeun asal daerah", "Ngagampangkeun basa sapopoe", "Ngagampangkeun tulisan"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: 'Kecap "Wilujeung wengi" biasana dipake nalika...',
+                    answers: ["Isuk-isuk", "Beurang", "Sore", "Peuting"],
+                    correctAnswer: 3,
+                },
+                {
+                    question: "Dina komunikasi basa Sunda, pilihan kecap kudu diperhatikeun dumasar kana...",
+                    answers: ["Warna pakean", "Umur jeung hubungan jeung lawan nyarita", "Tempat meuli kadaharan", "Jenis kaulinan"],
+                    correctAnswer: 1,
+                },
+            ],
         },
-        medium : {
-            material : [
+        medium: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: 'Babasan "Gede hulu" hartina...',
                     answers: ["Sombong", "Rajin", "Bangor", "Polontong"],
@@ -978,63 +989,63 @@ export const questionsData : QuestionsData = {
                     answers: ["Bertindak sesuai dengan kempuan diri sendiri", "Mengukur tinggi badan", "Suka membandingkan orang", "Suka berbuat seenaknya"],
                     correctAnswer: 0,
                 },
-                        {
-                            question: 'Babasan "handap asor" ngagambarkeun jalma anu...',
-                            answers: ["Sombong jeung adigung","rendah hati jeung henteu sombong","Gampang ambek","Teu daek gaul"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: 'Jalma anu disebut "Panjang akal" nyaeta jalma anu...',
-                            answers: ["Boga loba akal pikeun ngarengsekeun masalah","Gampang poho","teu resep diajar","Sok ngalakukeun"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: 'Babasan "Hampang birit" ngagambarkeun jalma anu...',
-                            answers: ["Gampang cape","Teu resep gawe","Rajin jeung daek ngalakukeun pagawean","Gampang ambek"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: 'Ungkara "Hade tata hade basa" raket patalina jeung...',
-                            answers: ["Kaahlian olahraga","Kasopanan dina paripolah jeung nyarita","Kabeungharan","Kapinteuran ngagambar"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: 'Jalma anu miboga sipat "gede ambek" biasana...',
-                            answers: ["Gampang seuri","Gampang ambek","sabar pisan","Handap asor"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: 'Babasan "beungeut nyanghareup, ati mungkir" ngandung harti...',
-                            answers: ["Jalma anu jujur","Jalma anu bageur","Jalma anu teu sajalan antara omongan jeung hatena","Jalma nau rajin"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: 'Babasan "leuleus jeujeur liat tali" ngagambarkeun sipat...',
-                            answers: ["Teguh dina prinsip tapi bisa nyaluyukeun diri","Gampang nyerah","Teu boga pamadegan","Sok ngabohong"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: 'Jalma anu miboga sipat "someah" biasana...',
-                            answers: ["Sombong ka batur","Ramah jeung resep nyapa","Gampang ambek","teu daek nulungan"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: 'Babasan "Gede hate" bisa ngagambarkeun jalma anu...',
-                            answers: ["Gampang sieun","Gampang nyerah","Wani jeung boga kayakinan","Teu percaya diri"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: "Dina kahirupan sapopoe, babasan biasana dipake pikeun...",
-                            answers: ["Ngaganti sakabeh kecap dina kalimah","Ngagambarkeun sipat atawa kaayaan sacara kiasan","Nyebutkeun jumlah barang","Ngitung jumlah barang"],
-                            correctAnswer: 1,
-                        },
+                {
+                    question: 'Babasan "handap asor" ngagambarkeun jalma anu...',
+                    answers: ["Sombong jeung adigung", "rendah hati jeung henteu sombong", "Gampang ambek", "Teu daek gaul"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: 'Jalma anu disebut "Panjang akal" nyaeta jalma anu...',
+                    answers: ["Boga loba akal pikeun ngarengsekeun masalah", "Gampang poho", "teu resep diajar", "Sok ngalakukeun"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: 'Babasan "Hampang birit" ngagambarkeun jalma anu...',
+                    answers: ["Gampang cape", "Teu resep gawe", "Rajin jeung daek ngalakukeun pagawean", "Gampang ambek"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: 'Ungkara "Hade tata hade basa" raket patalina jeung...',
+                    answers: ["Kaahlian olahraga", "Kasopanan dina paripolah jeung nyarita", "Kabeungharan", "Kapinteuran ngagambar"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: 'Jalma anu miboga sipat "gede ambek" biasana...',
+                    answers: ["Gampang seuri", "Gampang ambek", "sabar pisan", "Handap asor"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: 'Babasan "beungeut nyanghareup, ati mungkir" ngandung harti...',
+                    answers: ["Jalma anu jujur", "Jalma anu bageur", "Jalma anu teu sajalan antara omongan jeung hatena", "Jalma nau rajin"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: 'Babasan "leuleus jeujeur liat tali" ngagambarkeun sipat...',
+                    answers: ["Teguh dina prinsip tapi bisa nyaluyukeun diri", "Gampang nyerah", "Teu boga pamadegan", "Sok ngabohong"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: 'Jalma anu miboga sipat "someah" biasana...',
+                    answers: ["Sombong ka batur", "Ramah jeung resep nyapa", "Gampang ambek", "teu daek nulungan"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: 'Babasan "Gede hate" bisa ngagambarkeun jalma anu...',
+                    answers: ["Gampang sieun", "Gampang nyerah", "Wani jeung boga kayakinan", "Teu percaya diri"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: "Dina kahirupan sapopoe, babasan biasana dipake pikeun...",
+                    answers: ["Ngaganti sakabeh kecap dina kalimah", "Ngagambarkeun sipat atawa kaayaan sacara kiasan", "Nyebutkeun jumlah barang", "Ngitung jumlah barang"],
+                    correctAnswer: 1,
+                },
             ],
         },
-        hard : {
-            material : [
+        hard: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Kota bandung mengrupa ibu kota...",
                     answers: ["Jawa Tengah", "Jawa Timur", "Jawa Barat", "Banten"],
@@ -1097,81 +1108,81 @@ export const questionsData : QuestionsData = {
                 },
                 {
                     question: "Kota Sumedang kasohor ku kadaharan khas nyaeta...",
-                    answers:["Pempek","Gudeg","Rendang","Tahu"],
+                    answers: ["Pempek", "Gudeg", "Rendang", "Tahu"],
                     correctAnswer: 3,
                 },
-                        {
-                            question: "Gunung Ciremai mangrupa gunung anu aya di wewengkon...",
-                            answers: ["Kuningan jeung Majalengka","Bogor jeung Depok","Garut jeug Tasikmalaya","Ciamis jeung Pangandaran"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Waduk Jatigede mangrupa tempat wisata anu aya di Kabupaten ...",
-                            answers: ["Cianjur", "Sumedang", "Sukabumi", "Karawang"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Kawah Putih mangrupa tempat wisata alam anu kasohor ku ...",
-                            answers: ["Cai laut anu hérang", "Situ anu loba laukna", "Kawah jeung cai anu warnana bodas kehijauan", "Leuweung pinus anu lega"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: "Karaton Kasepuhan mangrupa salah sahiji tempat sajarah anu aya di ...",
-                            answers: ["Cirebon", "Bandung", "Garut", "Bogor"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Kota Indramayu kasohor minangka salah sahiji daérah panghasil ...",
-                            answers: ["Apel", "Mangga", "Stroberi", "Salak Bali"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Curug Malela mangrupa wisata alam anu aya di Kabupaten ...",
-                            answers: ["Bandung Barat", "Ciamis", "Cirebon", "Subang"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Situ Cileunca perenahna di wewengkon ...",
-                            answers: ["Pangalengan", "Jatinangor", "Cibinong", "Palabuhanratu"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Kadaharan khas Garut anu geus dipikawanoh ku masarakat nyaéta ...",
-                            answers: ["Dodol", "Pempek", "Kerak telor", "Gudeg"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Taman Nasional Gunung Gede Pangrango ngawengku kawasan pagunungan anu aya di sabudeureun ...",
-                            answers: ["Cianjur, Sukabumi, jeung Bogor", "Cirebon, Indramayu, jeung Subang", "Garut, Ciamis, jeung Kuningan", "Karawang, Bekasi, jeung Depok"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Basisir Ujung Genteng mangrupa salah sahiji tempat wisata laut anu aya di Kabupaten ...",
-                            answers: ["Bogor", "Sukabumi", "Sumedang", "Majalengka"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Kabupatén Subang kasohor ku hasil tatanénna, utamana ...",
-                            answers: ["Nanas", "Gandum", "Kurma", "Anggur"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Walungan Citarum miboga mangpaat pikeun kahirupan masarakat, salah sahijina nyaéta ...",
-                            answers: ["Tempat ngawangun gunung", "Sumber cai pikeun irigasi jeung kabutuhan séjén", "Tempat melak tangkal di laut", "Jalan pikeun kandaraan darat"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Salah sahiji ciri lingkungan alam di Jawa Barat nyaéta ...",
-                            answers: ["Sakabéh wilayahna mangrupa gurun", "Teu miboga pagunungan", "Miboga rupa-rupa bentang alam ti pagunungan nepi ka basisir", "Sakabéh wilayahna mangrupa lautan"],
-                            correctAnswer: 2,
-                        },
-                    ],
+                {
+                    question: "Gunung Ciremai mangrupa gunung anu aya di wewengkon...",
+                    answers: ["Kuningan jeung Majalengka", "Bogor jeung Depok", "Garut jeug Tasikmalaya", "Ciamis jeung Pangandaran"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Waduk Jatigede mangrupa tempat wisata anu aya di Kabupaten ...",
+                    answers: ["Cianjur", "Sumedang", "Sukabumi", "Karawang"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Kawah Putih mangrupa tempat wisata alam anu kasohor ku ...",
+                    answers: ["Cai laut anu hérang", "Situ anu loba laukna", "Kawah jeung cai anu warnana bodas kehijauan", "Leuweung pinus anu lega"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: "Karaton Kasepuhan mangrupa salah sahiji tempat sajarah anu aya di ...",
+                    answers: ["Cirebon", "Bandung", "Garut", "Bogor"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kota Indramayu kasohor minangka salah sahiji daérah panghasil ...",
+                    answers: ["Apel", "Mangga", "Stroberi", "Salak Bali"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Curug Malela mangrupa wisata alam anu aya di Kabupaten ...",
+                    answers: ["Bandung Barat", "Ciamis", "Cirebon", "Subang"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Situ Cileunca perenahna di wewengkon ...",
+                    answers: ["Pangalengan", "Jatinangor", "Cibinong", "Palabuhanratu"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kadaharan khas Garut anu geus dipikawanoh ku masarakat nyaéta ...",
+                    answers: ["Dodol", "Pempek", "Kerak telor", "Gudeg"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Taman Nasional Gunung Gede Pangrango ngawengku kawasan pagunungan anu aya di sabudeureun ...",
+                    answers: ["Cianjur, Sukabumi, jeung Bogor", "Cirebon, Indramayu, jeung Subang", "Garut, Ciamis, jeung Kuningan", "Karawang, Bekasi, jeung Depok"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Basisir Ujung Genteng mangrupa salah sahiji tempat wisata laut anu aya di Kabupaten ...",
+                    answers: ["Bogor", "Sukabumi", "Sumedang", "Majalengka"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Kabupatén Subang kasohor ku hasil tatanénna, utamana ...",
+                    answers: ["Nanas", "Gandum", "Kurma", "Anggur"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Walungan Citarum miboga mangpaat pikeun kahirupan masarakat, salah sahijina nyaéta ...",
+                    answers: ["Tempat ngawangun gunung", "Sumber cai pikeun irigasi jeung kabutuhan séjén", "Tempat melak tangkal di laut", "Jalan pikeun kandaraan darat"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Salah sahiji ciri lingkungan alam di Jawa Barat nyaéta ...",
+                    answers: ["Sakabéh wilayahna mangrupa gurun", "Teu miboga pagunungan", "Miboga rupa-rupa bentang alam ti pagunungan nepi ka basisir", "Sakabéh wilayahna mangrupa lautan"],
+                    correctAnswer: 2,
+                },
+            ],
         },
-        expert : {
-            material : [
+        expert: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Aksara Sunda ᮊ dibaca...",
                     answers: ["Ba", "Ka", "Ra", "Sa"],
@@ -1242,91 +1253,91 @@ export const questionsData : QuestionsData = {
                     answers: ["Ngaleungitkeun kabudayaan lokal", "Ngaganti kabiasaan masarakat", "Ngamumule budaya jeung tradisi", "Ngahindarkeun kagiatan adat"],
                     correctAnswer: 2,
                 },
-                        {
-                            question: "Aksara Sunda ᮌ dibaca ...",
-                            answers: ["Ga", "Ka", "Da", "Ma"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Aksara Sunda ᮛ dibaca ...",
-                            answers: ["La", "Ra", "Wa", "Ya"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Aksara Sunda ᮃ mangrupa aksara swara anu dibaca ...",
-                            answers: ["I", "U", "A", "O"],
-                            correctAnswer: 2,
-                        },
-                        {
-                            question: "Dina sistem tulisan Sunda, aksara swara digunakeun pikeun nuliskeun ...",
-                            answers: ["Sora vokal", "Angka", "Tanda baca", "Ngaran tempat"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Rarangkén dina aksara Sunda miboga fungsi pikeun ...",
-                            answers: ["Ngarobah atawa nambahkeun sora dina aksara dasar", "Ngaganti sakabéh aksara", "Nulis angka wungkul", "Ngagambar wangun imah"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Imah adat Sunda anu wangun wangunanna diwangun di luhur taneuh disebut ...",
-                            answers: ["Imah susun", "Imah panggung", "Imah gedong", "Imah susun batu"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Bagian handap imah panggung anu aya di antara taneuh jeung lanté disebut ...",
-                            answers: ["Kolong", "Jandéla", "Panto", "Hateup"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Bahan anyaman tina awi anu mindeng dipaké pikeun témbok imah tradisional Sunda disebut ...",
-                            answers: ["Beton", "Bilik", "Kaca", "Keramik"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Salah sahiji tujuan wangunan imah panggung nyaéta ...",
-                            answers: ["Ngajaga imah tina kaayaan taneuh anu baseuh", "Ngahalangan cahaya panonpoé sagemblengna", "Ngaleungitkeun sirkulasi hawa", "Ngajadikeun imah teu boga lanté"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Dina kahirupan masarakat Sunda baheula, imah adat biasana miboga fungsi minangka ...",
-                            answers: ["Tempat hiburan wungkul", "Tempat cicing jeung ngumpul kulawarga", "Tempat dagang wungkul", "Tempat nyimpen kandaraan"],
-                            correctAnswer: 1,
-                        },
-                        {
-                            question: "Kampung adat Kasepuhan Ciptagelar perenahna di wewengkon ...",
-                            answers: ["Sukabumi", "Cirebon", "Sumedang", "Karawang"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Kampung Dukuh mangrupa kampung adat anu aya di Kabupaten ...",
-                            answers: ["Garut", "Bogor", "Bandung", "Kuningan"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Kampung Urug mangrupa salah sahiji kampung adat anu aya di wilayah ...",
-                            answers: ["Bogor", "Pangandaran", "Cirebon", "Majalengka"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Kampung Mahmud mangrupa kampung adat anu aya di wewengkon ...",
-                            answers: ["Kabupaten Bandung", "Kabupaten Subang", "Kabupaten Ciamis", "Kabupaten Indramayu"],
-                            correctAnswer: 0,
-                        },
-                        {
-                            question: "Salah sahiji cara pikeun ngajaga kalestarian kampung adat nyaéta ...",
-                            answers: ["Ngarobah sakabéh tradisi karuhun", "Ngahapus aturan adat", "Ngajaga lingkungan jeung ngalaksanakeun tradisi anu diwariskeun", "Ninggalkeun kabudayaan lokal"],
-                            correctAnswer: 2,
-                        },
+                {
+                    question: "Aksara Sunda ᮌ dibaca ...",
+                    answers: ["Ga", "Ka", "Da", "Ma"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Aksara Sunda ᮛ dibaca ...",
+                    answers: ["La", "Ra", "Wa", "Ya"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Aksara Sunda ᮃ mangrupa aksara swara anu dibaca ...",
+                    answers: ["I", "U", "A", "O"],
+                    correctAnswer: 2,
+                },
+                {
+                    question: "Dina sistem tulisan Sunda, aksara swara digunakeun pikeun nuliskeun ...",
+                    answers: ["Sora vokal", "Angka", "Tanda baca", "Ngaran tempat"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Rarangkén dina aksara Sunda miboga fungsi pikeun ...",
+                    answers: ["Ngarobah atawa nambahkeun sora dina aksara dasar", "Ngaganti sakabéh aksara", "Nulis angka wungkul", "Ngagambar wangun imah"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Imah adat Sunda anu wangun wangunanna diwangun di luhur taneuh disebut ...",
+                    answers: ["Imah susun", "Imah panggung", "Imah gedong", "Imah susun batu"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Bagian handap imah panggung anu aya di antara taneuh jeung lanté disebut ...",
+                    answers: ["Kolong", "Jandéla", "Panto", "Hateup"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Bahan anyaman tina awi anu mindeng dipaké pikeun témbok imah tradisional Sunda disebut ...",
+                    answers: ["Beton", "Bilik", "Kaca", "Keramik"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Salah sahiji tujuan wangunan imah panggung nyaéta ...",
+                    answers: ["Ngajaga imah tina kaayaan taneuh anu baseuh", "Ngahalangan cahaya panonpoé sagemblengna", "Ngaleungitkeun sirkulasi hawa", "Ngajadikeun imah teu boga lanté"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Dina kahirupan masarakat Sunda baheula, imah adat biasana miboga fungsi minangka ...",
+                    answers: ["Tempat hiburan wungkul", "Tempat cicing jeung ngumpul kulawarga", "Tempat dagang wungkul", "Tempat nyimpen kandaraan"],
+                    correctAnswer: 1,
+                },
+                {
+                    question: "Kampung adat Kasepuhan Ciptagelar perenahna di wewengkon ...",
+                    answers: ["Sukabumi", "Cirebon", "Sumedang", "Karawang"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kampung Dukuh mangrupa kampung adat anu aya di Kabupaten ...",
+                    answers: ["Garut", "Bogor", "Bandung", "Kuningan"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kampung Urug mangrupa salah sahiji kampung adat anu aya di wilayah ...",
+                    answers: ["Bogor", "Pangandaran", "Cirebon", "Majalengka"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Kampung Mahmud mangrupa kampung adat anu aya di wewengkon ...",
+                    answers: ["Kabupaten Bandung", "Kabupaten Subang", "Kabupaten Ciamis", "Kabupaten Indramayu"],
+                    correctAnswer: 0,
+                },
+                {
+                    question: "Salah sahiji cara pikeun ngajaga kalestarian kampung adat nyaéta ...",
+                    answers: ["Ngarobah sakabéh tradisi karuhun", "Ngahapus aturan adat", "Ngajaga lingkungan jeung ngalaksanakeun tradisi anu diwariskeun", "Ninggalkeun kabudayaan lokal"],
+                    correctAnswer: 2,
+                },
 
             ],
         },
     },
-    "sastra-indonesia":  {
-        easy : {
-            material : [
+    "sastra-indonesia": {
+        easy: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: 'Arti pribahasa"Bagai air di daun talas" Adalah?',
                     answers: ["Orang yang hidup sederhana", "Orang yang tidak memiliki pendirian yang tetap", "Orang yang selalu membantu", "Orang yang rajin bekerja"],
@@ -1380,15 +1391,15 @@ export const questionsData : QuestionsData = {
                 },
             ],
         },
-        intermediate : {
-            material : [
+        intermediate: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Peribahasa yang tepat untuk seseorang yang selalu ikut-ikutan tanpa pendirian adalah ?",
                     answers: ["Bagai air di daun talas", "Bagai pinang di belah dua", "Air susu dibalas oleh air tuba", "Tak ada gading yang tak retak"],
-                    correctAnswer:0 ,
+                    correctAnswer: 0,
                 },
                 {
                     question: 'Arti "Air susu dibalas air tuba" adalah ?',
@@ -1421,7 +1432,7 @@ export const questionsData : QuestionsData = {
                     correctAnswer: 1,
                 },
                 // Tambahan soal
-               
+
                 {
                     question: 'Peribahasa "Bagai anjing dengan kucing" digunakan untuk menggambarkan ...',
                     answers: [
@@ -1431,8 +1442,8 @@ export const questionsData : QuestionsData = {
                         'Orang yang suka memelihara binatang.',
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: 'Arti "Di mana bumi dipijak, di situ langit dijunjung" adalah ...',
                     answers: [
                         'Kita harus selalu melihat ke atas saat berjalan.',
@@ -1441,8 +1452,8 @@ export const questionsData : QuestionsData = {
                         'Bumi dan langit tidak dapat dipisahkan.',
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: 'Peribahasa "Bagaikan kacang lupa akan kulitnya" memiliki arti ...',
                     answers: [
                         'Seseorang yang melupakan asal-usulnya atau orang yang pernah berjasa kepadanya.',
@@ -1451,8 +1462,8 @@ export const questionsData : QuestionsData = {
                         'Seseorang yang rajin menabung sejak kecil.',
                     ],
                     correctAnswer: 0,
-                    },
-                    {
+                },
+                {
                     question: 'Arti peribahasa "Malu bertanya sesat di jalan" adalah ...',
                     answers: [
                         'Orang yang pemalu tidak boleh bepergian jauh.',
@@ -1461,8 +1472,8 @@ export const questionsData : QuestionsData = {
                         'Penunjuk jalan sering kali membingungkan.',
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: 'Peribahasa "Bagai kerbau dicucuk hidung" menggambarkan seseorang yang ...',
                     answers: [
                         'Sangat kuat dan pekerja keras.',
@@ -1471,8 +1482,8 @@ export const questionsData : QuestionsData = {
                         'Suka bekerja di sawah sejak pagi.',
                     ],
                     correctAnswer: 1,
-                    },
-                    {
+                },
+                {
                     question: 'Arti "Sekali merengkuh dayung, dua tiga pulau terlampaui" adalah ...',
                     answers: [
                         'Menyelesaikan beberapa pekerjaan atau tujuan sekaligus dalam satu waktu.',
@@ -1481,8 +1492,8 @@ export const questionsData : QuestionsData = {
                         'Melakukan perjalanan jauh dengan perahu kayu.',
                     ],
                     correctAnswer: 0,
-                    },
-                    {
+                },
+                {
                     question: 'Peribahasa "Air tenang menghanyutkan" berarti ...',
                     answers: [
                         'Sungai yang dalam sangat berbahaya untuk direnangi.',
@@ -1491,16 +1502,16 @@ export const questionsData : QuestionsData = {
                         'Masalah kecil tidak perlu dibesar-besarkan.',
                     ],
                     correctAnswer: 1,
-                    },
+                },
 
-                                
+
             ],
         },
-        medium : {
-            material : [
+        medium: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Seseorang selalu menyombongkan dirinya, padahal sebenarnya tidak memiliki kemampuan yang cukup. Peribahasa yang tepat adalah ?",
                     answers: ["Air beriak tanda tak dalam", "Bagai aur dengan tebing", "Berat sama dipikul", "Bagai pinang di belah dua"],
@@ -1553,113 +1564,113 @@ export const questionsData : QuestionsData = {
                 },
                 //Tambahan soal
                 {
-                question: 'Dika selalu memaksakan diri membeli barang mewah demi gengsi meskipun gajinya pas-pasan. Peribahasa yang tepat untuk Dika adalah ...',
-                answers: [
-                    'Bergantung pada akar lapuk.',
-                    'Mengukur baju di badan sendiri.',
-                    'Besar pasak daripada tiang.',
-                    'Biar lambat asal selamat.',
-                ],
-                correctAnswer: 2,
+                    question: 'Dika selalu memaksakan diri membeli barang mewah demi gengsi meskipun gajinya pas-pasan. Peribahasa yang tepat untuk Dika adalah ...',
+                    answers: [
+                        'Bergantung pada akar lapuk.',
+                        'Mengukur baju di badan sendiri.',
+                        'Besar pasak daripada tiang.',
+                        'Biar lambat asal selamat.',
+                    ],
+                    correctAnswer: 2,
                 },
                 {
-                question: 'Arti peribahasa "Bagai mencurah garam ke laut" adalah ...',
-                answers: [
-                    'Melakukan pekerjaan atau memberikan sesuatu yang sia-sia dan tidak terasa manfaatnya.',
-                    'Menambah penghasilan dari hasil laut.',
-                    'Membantu orang yang sedang kesusahan.',
-                    'Menyimpan rahasia dengan sangat rapat.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti peribahasa "Bagai mencurah garam ke laut" adalah ...',
+                    answers: [
+                        'Melakukan pekerjaan atau memberikan sesuatu yang sia-sia dan tidak terasa manfaatnya.',
+                        'Menambah penghasilan dari hasil laut.',
+                        'Membantu orang yang sedang kesusahan.',
+                        'Menyimpan rahasia dengan sangat rapat.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa yang tepat untuk menggambarkan orang yang tidak pernah merasa puas meskipun sudah mendapat banyak keuntungan adalah ...',
-                answers: [
-                    'Diberi betis hendak paha.',
-                    'Bagai pinang dibelah dua.',
-                    'Tak ada rotan akar pun jadi.',
-                    'Sedia payung sebelum hujan.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa yang tepat untuk menggambarkan orang yang tidak pernah merasa puas meskipun sudah mendapat banyak keuntungan adalah ...',
+                    answers: [
+                        'Diberi betis hendak paha.',
+                        'Bagai pinang dibelah dua.',
+                        'Tak ada rotan akar pun jadi.',
+                        'Sedia payung sebelum hujan.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Arti "Sedia payung sebelum hujan" adalah ...',
-                answers: [
-                    'Selalu membawa perlengkapan saat musim hujan.',
-                    'Mempersiapkan diri dan waspada sebelum bahaya atau masalah datang.',
-                    'Menghindari perjalanan saat cuaca mendung.',
-                    'Menyesali kejadian yang sudah berlalu.',
-                ],
-                correctAnswer: 1,
+                    question: 'Arti "Sedia payung sebelum hujan" adalah ...',
+                    answers: [
+                        'Selalu membawa perlengkapan saat musim hujan.',
+                        'Mempersiapkan diri dan waspada sebelum bahaya atau masalah datang.',
+                        'Menghindari perjalanan saat cuaca mendung.',
+                        'Menyesali kejadian yang sudah berlalu.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Peribahasa "Bagai makan buah simalakama" menggambarkan keadaan ...',
-                answers: [
-                    'Sangat menyukai makanan tradisional.',
-                    'Berada dalam posisi serba salah karena pilihan mana pun membawa akibat buruk.',
-                    'Mendapatkan keberuntungan yang tidak terduga.',
-                    'Kesulitan memilih hadiah untuk teman.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa "Bagai makan buah simalakama" menggambarkan keadaan ...',
+                    answers: [
+                        'Sangat menyukai makanan tradisional.',
+                        'Berada dalam posisi serba salah karena pilihan mana pun membawa akibat buruk.',
+                        'Mendapatkan keberuntungan yang tidak terduga.',
+                        'Kesulitan memilih hadiah untuk teman.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: '"Biar lambat asal selamat" memiliki makna ...',
-                answers: [
-                    'Tidak perlu terburu-buru dalam mengerjakan sesuatu asalkan hasilnya baik dan aman.',
-                    'Orang yang lamban selalu tertinggal dari orang lain.',
-                    'Keselamatan hanya bisa didapat jika berjalan pelan.',
-                    'Pekerjaan berat sebaiknya ditunda.',
-                ],
-                correctAnswer: 0,
+                    question: '"Biar lambat asal selamat" memiliki makna ...',
+                    answers: [
+                        'Tidak perlu terburu-buru dalam mengerjakan sesuatu asalkan hasilnya baik dan aman.',
+                        'Orang yang lamban selalu tertinggal dari orang lain.',
+                        'Keselamatan hanya bisa didapat jika berjalan pelan.',
+                        'Pekerjaan berat sebaiknya ditunda.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa yang tepat untuk orang yang menuduh orang lain berbuat curang untuk menutupi kecurangannya sendiri adalah ...',
-                answers: [
-                    'Lempar batu sembunyi tangan.',
-                    'Maling teriak maling.',
-                    'Air beriak tanda tak dalam.',
-                    'Bagai aur dengan tebing.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa yang tepat untuk orang yang menuduh orang lain berbuat curang untuk menutupi kecurangannya sendiri adalah ...',
+                    answers: [
+                        'Lempar batu sembunyi tangan.',
+                        'Maling teriak maling.',
+                        'Air beriak tanda tak dalam.',
+                        'Bagai aur dengan tebing.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Arti "Lempar batu sembunyi tangan" adalah ...',
-                answers: [
-                    'Melakukan perbuatan buruk atau membuat masalah, lalu berpura-pura tidak tahu.',
-                    'Bermain lempar batu bersama teman-teman.',
-                    'Menyembunyikan barang bukti kejahatan.',
-                    'Takut mengakui kekalahan dalam perlombaan.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti "Lempar batu sembunyi tangan" adalah ...',
+                    answers: [
+                        'Melakukan perbuatan buruk atau membuat masalah, lalu berpura-pura tidak tahu.',
+                        'Bermain lempar batu bersama teman-teman.',
+                        'Menyembunyikan barang bukti kejahatan.',
+                        'Takut mengakui kekalahan dalam perlombaan.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: '"Bagai mendapat durian runtuh" menggambarkan seseorang yang ...',
-                answers: [
-                    'Tertimpa musibah secara tiba-tiba.',
-                    'Mendapatkan rezeki atau keuntungan besar secara tidak terduga.',
-                    'Bekerja keras memanen buah di kebun.',
-                    'Kehilangan barang berharga di jalan.',
-                ],
-                correctAnswer: 1,
+                    question: '"Bagai mendapat durian runtuh" menggambarkan seseorang yang ...',
+                    answers: [
+                        'Tertimpa musibah secara tiba-tiba.',
+                        'Mendapatkan rezeki atau keuntungan besar secara tidak terduga.',
+                        'Bekerja keras memanen buah di kebun.',
+                        'Kehilangan barang berharga di jalan.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Peribahasa "Hemat pangkal kaya, rajin pangkal pandai" berarti ...',
-                answers: [
-                    'Kekayaan dan kepandaian hanya dimiliki orang tertentu.',
-                    'Membiasakan hidup hemat dan rajin belajar akan membawa kesejahteraan dan kecerdasan.',
-                    'Orang kaya tidak perlu rajin belajar lagi.',
-                    'Menabung di bank lebih aman daripada di rumah.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa "Hemat pangkal kaya, rajin pangkal pandai" berarti ...',
+                    answers: [
+                        'Kekayaan dan kepandaian hanya dimiliki orang tertentu.',
+                        'Membiasakan hidup hemat dan rajin belajar akan membawa kesejahteraan dan kecerdasan.',
+                        'Orang kaya tidak perlu rajin belajar lagi.',
+                        'Menabung di bank lebih aman daripada di rumah.',
+                    ],
+                    correctAnswer: 1,
                 },
 
             ],
         },
-        hard : {
-            material : [
+        hard: {
+            material: [
 
             ],
-            questions : [
+            questions: [
                 {
                     question: "Rani selalu mengingatkan temannya untuk bersikap baik, tetapi dirinya sendiri sering berbuat buruk. Peribahasa yang tepat adalah ?",
                     answers: ["Bagai air di daun talas", "Ketam mengajar anaknya berjalan lurus", "Bagai aur dengan tebing", "Taka ada gading yang tak retak"],
@@ -1728,143 +1739,143 @@ export const questionsData : QuestionsData = {
 
                 //Tambahan
                 {
-                question: 'Pak Budi mengharapkan bantuan modal usaha dari rekannya yang ternyata juga sedang bangkrut. Peribahasa yang sesuai adalah ...',
-                answers: [
-                    'Bergantung pada akar lapuk.',
-                    'Bagai pungguk merindukan bulan.',
-                    'Harapkan pagar, pagar makan tanaman.',
-                    'Ada udang di balik batu.',
-                ],
-                correctAnswer: 0,
+                    question: 'Pak Budi mengharapkan bantuan modal usaha dari rekannya yang ternyata juga sedang bangkrut. Peribahasa yang sesuai adalah ...',
+                    answers: [
+                        'Bergantung pada akar lapuk.',
+                        'Bagai pungguk merindukan bulan.',
+                        'Harapkan pagar, pagar makan tanaman.',
+                        'Ada udang di balik batu.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Arti "Buruk muka cermin dibelah" adalah ...',
-                answers: [
-                    'Menyalahkan orang lain atau keadaan atas kesalahan dan kekurangan diri sendiri.',
-                    'Tidak suka melihat bayangan sendiri di cermin.',
-                    'Memperbaiki penampilan sebelum pergi ke pesta.',
-                    'Barang yang rusak harus segera diganti.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti "Buruk muka cermin dibelah" adalah ...',
+                    answers: [
+                        'Menyalahkan orang lain atau keadaan atas kesalahan dan kekurangan diri sendiri.',
+                        'Tidak suka melihat bayangan sendiri di cermin.',
+                        'Memperbaiki penampilan sebelum pergi ke pesta.',
+                        'Barang yang rusak harus segera diganti.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa "Ke mana tumpahnya kuah kalau tidak ke nasi" memiliki makna ...',
-                answers: [
-                    'Makanan yang enak harus disajikan selagi hangat.',
-                    'Sifat dan perilaku anak umumnya tidak jauh berbeda dari orang tuanya.',
-                    'Kesalahan kecil akan berdampak pada hasil akhir.',
-                    'Setiap masalah pasti ada jalan keluarnya.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa "Ke mana tumpahnya kuah kalau tidak ke nasi" memiliki makna ...',
+                    answers: [
+                        'Makanan yang enak harus disajikan selagi hangat.',
+                        'Sifat dan perilaku anak umumnya tidak jauh berbeda dari orang tuanya.',
+                        'Kesalahan kecil akan berdampak pada hasil akhir.',
+                        'Setiap masalah pasti ada jalan keluarnya.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: '"Karena nila setitik, rusak susu sebelanga" menggambarkan ...',
-                answers: [
-                    'Satu kesalahan kecil dapat merusak seluruh kebaikan atau nama baik yang telah dibangun.',
-                    'Minuman yang tercemar tidak boleh dikonsumsi.',
-                    'Kebersihan dapur harus selalu dijaga.',
-                    'Kebaikan seseorang akan menutupi kesalahannya.',
-                ],
-                correctAnswer: 0,
+                    question: '"Karena nila setitik, rusak susu sebelanga" menggambarkan ...',
+                    answers: [
+                        'Satu kesalahan kecil dapat merusak seluruh kebaikan atau nama baik yang telah dibangun.',
+                        'Minuman yang tercemar tidak boleh dikonsumsi.',
+                        'Kebersihan dapur harus selalu dijaga.',
+                        'Kebaikan seseorang akan menutupi kesalahannya.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa yang tepat untuk seseorang yang berpura-pura menolong padahal sebenarnya ingin mengambil keuntungan adalah ...',
-                answers: [
-                    'Menangguk di air keruh.',
-                    'Sambil menyelam minum air.',
-                    'Bagai pinang dibelah dua.',
-                    'Berat sama dipikul.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa yang tepat untuk seseorang yang berpura-pura menolong padahal sebenarnya ingin mengambil keuntungan adalah ...',
+                    answers: [
+                        'Menangguk di air keruh.',
+                        'Sambil menyelam minum air.',
+                        'Bagai pinang dibelah dua.',
+                        'Berat sama dipikul.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Arti "Menari di atas penderitaan orang lain" (atau menangguk di air keruh) dalam konteks musibah adalah ...',
-                answers: [
-                    'Menghibur teman yang sedang bersedih.',
-                    'Mencari keuntungan pribadi di tengah kesusahan atau kekacauan yang dialami orang lain.',
-                    'Merayakan keberhasilan bersama keluarga.',
-                    'Membantu korban bencana alam.',
-                ],
-                correctAnswer: 1,
+                    question: 'Arti "Menari di atas penderitaan orang lain" (atau menangguk di air keruh) dalam konteks musibah adalah ...',
+                    answers: [
+                        'Menghibur teman yang sedang bersedih.',
+                        'Mencari keuntungan pribadi di tengah kesusahan atau kekacauan yang dialami orang lain.',
+                        'Merayakan keberhasilan bersama keluarga.',
+                        'Membantu korban bencana alam.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Seseorang yang mencoba memberi nasihat kepada orang yang sangat keras kepala dan tidak mau mendengar digambarkan dengan peribahasa ...',
-                answers: [
-                    'Bagai menulis di atas air.',
-                    'Bagai air di daun talas.',
-                    'Bagai aur dengan tebing.',
-                    'Tak ada gading yang tak retak.',
-                ],
-                correctAnswer: 0,
+                    question: 'Seseorang yang mencoba memberi nasihat kepada orang yang sangat keras kepala dan tidak mau mendengar digambarkan dengan peribahasa ...',
+                    answers: [
+                        'Bagai menulis di atas air.',
+                        'Bagai air di daun talas.',
+                        'Bagai aur dengan tebing.',
+                        'Tak ada gading yang tak retak.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: '"Ada asap ada api" berarti ...',
-                answers: [
-                    'Kebakaran hutan sering terjadi saat musim kemarau.',
-                    'Setiap isu, kabar, atau akibat pasti memiliki sebab atau asal-usulnya.',
-                    'Orang yang marah wajahnya akan memerah.',
-                    'Pekerjaan yang berat membutuhkan tenaga besar.',
-                ],
-                correctAnswer: 1,
+                    question: '"Ada asap ada api" berarti ...',
+                    answers: [
+                        'Kebakaran hutan sering terjadi saat musim kemarau.',
+                        'Setiap isu, kabar, atau akibat pasti memiliki sebab atau asal-usulnya.',
+                        'Orang yang marah wajahnya akan memerah.',
+                        'Pekerjaan yang berat membutuhkan tenaga besar.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Peribahasa yang tepat untuk seseorang yang berusaha menyembunyikan sesuatu yang sudah diketahui banyak orang adalah ...',
-                answers: [
-                    'Menyembunyikan bangkai gajah dengan nyiru.',
-                    'Ada udang di balik batu.',
-                    'Dalam laut dapat diduga.',
-                    'Menepuk air di dulang.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa yang tepat untuk seseorang yang berusaha menyembunyikan sesuatu yang sudah diketahui banyak orang adalah ...',
+                    answers: [
+                        'Menyembunyikan bangkai gajah dengan nyiru.',
+                        'Ada udang di balik batu.',
+                        'Dalam laut dapat diduga.',
+                        'Menepuk air di dulang.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Arti "Bagai anak ayam kehilangan induk" adalah ...',
-                answers: [
-                    'Kebingungan, panik, dan bercerai-berai karena kehilangan pemimpin atau pelindung.',
-                    'Anak-anak yang sedang bermain di halaman.',
-                    'Seseorang yang mandiri sejak usia muda.',
-                    'Hewan ternak yang lepas dari kandang.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti "Bagai anak ayam kehilangan induk" adalah ...',
+                    answers: [
+                        'Kebingungan, panik, dan bercerai-berai karena kehilangan pemimpin atau pelindung.',
+                        'Anak-anak yang sedang bermain di halaman.',
+                        'Seseorang yang mandiri sejak usia muda.',
+                        'Hewan ternak yang lepas dari kandang.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: '"Alah bisa karena biasa" memiliki makna ...',
-                answers: [
-                    'Sesuatu yang awalnya sulit akan terasa mudah jika sudah sering dilakukan.',
-                    'Kekalahan adalah hal yang wajar dalam pertandingan.',
-                    'Orang yang biasa bekerja keras tidak pernah mengeluh.',
-                    'Kebiasaan buruk sulit untuk dihilangkan.',
-                ],
-                correctAnswer: 0,
+                    question: '"Alah bisa karena biasa" memiliki makna ...',
+                    answers: [
+                        'Sesuatu yang awalnya sulit akan terasa mudah jika sudah sering dilakukan.',
+                        'Kekalahan adalah hal yang wajar dalam pertandingan.',
+                        'Orang yang biasa bekerja keras tidak pernah mengeluh.',
+                        'Kebiasaan buruk sulit untuk dihilangkan.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa "Bagaikan anjing menggonggong tulang" menggambarkan ...',
-                answers: [
-                    'Orang yang sangat setia kepada tuannya.',
-                    'Orang tamak yang ingin menguasai sesuatu namun tidak bisa menikmatinya.',
-                    'Penjaga rumah yang sangat waspada.',
-                    'Seseorang yang suka berbagi makanan.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa "Bagaikan anjing menggonggong tulang" menggambarkan ...',
+                    answers: [
+                        'Orang yang sangat setia kepada tuannya.',
+                        'Orang tamak yang ingin menguasai sesuatu namun tidak bisa menikmatinya.',
+                        'Penjaga rumah yang sangat waspada.',
+                        'Seseorang yang suka berbagi makanan.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Arti "Lain di bibir lain di hati" adalah ...',
-                answers: [
-                    'Ucapan yang tidak sesuai dengan isi hati atau niat yang sebenarnya (munafik).',
-                    'Orang yang pandai berpidato di depan umum.',
-                    'Kesulitan mengungkapkan perasaan cinta.',
-                    'Perkataan yang selalu jujur dan apa adanya.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti "Lain di bibir lain di hati" adalah ...',
+                    answers: [
+                        'Ucapan yang tidak sesuai dengan isi hati atau niat yang sebenarnya (munafik).',
+                        'Orang yang pandai berpidato di depan umum.',
+                        'Kesulitan mengungkapkan perasaan cinta.',
+                        'Perkataan yang selalu jujur dan apa adanya.',
+                    ],
+                    correctAnswer: 0,
                 },
- 
-            ],
-        },
-        expert : {
-            material : [
 
             ],
-            questions : [
+        },
+        expert: {
+            material: [
+
+            ],
+            questions: [
                 {
                     question: "Seseorang ingin mendapatkan hasil besar, tetapi tidak mau berusaha dan hanya berharap keberuntungan. Peribahasa yang paling tepat adalah",
                     answers: ["Bagai pungguk merindukan bulan", "Bagai ayam bertelur di padi", "Sambil menyelam minum air", "Bagai aur dengan tebing"],
@@ -1944,154 +1955,154 @@ export const questionsData : QuestionsData = {
                 // Tambahan soal
                 // Level 5 - Hard (15 Soal)
                 {
-                question: 'Seseorang yang membesar-besarkan masalah kecil sehingga menjadi rumit digambarkan dengan peribahasa ...',
-                answers: [
-                    'Biduk lalu kiambang bertaut.',
-                    'Membesarkan kerak nasi.',
-                    'Bagai pungguk merindukan bulan.',
-                    'Patah tumbuh hilang berganti.',
-                ],
-                correctAnswer: 1,
+                    question: 'Seseorang yang membesar-besarkan masalah kecil sehingga menjadi rumit digambarkan dengan peribahasa ...',
+                    answers: [
+                        'Biduk lalu kiambang bertaut.',
+                        'Membesarkan kerak nasi.',
+                        'Bagai pungguk merindukan bulan.',
+                        'Patah tumbuh hilang berganti.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Peribahasa "Biduk lalu kiambang bertaut" memiliki makna ...',
-                answers: [
-                    'Perselisihan antaranggota keluarga atau sahabat yang segera rukun kembali setelah masalah berlalu.',
-                    'Perahu yang karam di tengah sungai.',
-                    'Hubungan yang putus dan tidak bisa disambung lagi.',
-                    'Kerja sama yang menghasilkan keuntungan besar.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa "Biduk lalu kiambang bertaut" memiliki makna ...',
+                    answers: [
+                        'Perselisihan antaranggota keluarga atau sahabat yang segera rukun kembali setelah masalah berlalu.',
+                        'Perahu yang karam di tengah sungai.',
+                        'Hubungan yang putus dan tidak bisa disambung lagi.',
+                        'Kerja sama yang menghasilkan keuntungan besar.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Seseorang yang tidak memiliki pendirian dan selalu berpihak kepada pihak yang sedang menang cocok digambarkan dengan ...',
-                answers: [
-                    'Bagai baling-baling di atas bukit.',
-                    'Air beriak tanda tak dalam.',
-                    'Bagai aur dengan tebing.',
-                    'Tak ada gading yang tak retak.',
-                ],
-                correctAnswer: 0,
+                    question: 'Seseorang yang tidak memiliki pendirian dan selalu berpihak kepada pihak yang sedang menang cocok digambarkan dengan ...',
+                    answers: [
+                        'Bagai baling-baling di atas bukit.',
+                        'Air beriak tanda tak dalam.',
+                        'Bagai aur dengan tebing.',
+                        'Tak ada gading yang tak retak.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Arti "Kuman di seberang lautan tampak, gajah di pelupuk mata tak tampak" adalah ...',
-                answers: [
-                    'Kesalahan kecil orang lain sangat mudah terlihat, sedangkan kesalahan besar diri sendiri tidak disadari.',
-                    'Penglihatan seseorang yang sangat tajam dari jarak jauh.',
-                    'Hewan kecil lebih berbahaya daripada hewan besar.',
-                    'Seseorang yang selalu introspeksi diri setiap hari.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti "Kuman di seberang lautan tampak, gajah di pelupuk mata tak tampak" adalah ...',
+                    answers: [
+                        'Kesalahan kecil orang lain sangat mudah terlihat, sedangkan kesalahan besar diri sendiri tidak disadari.',
+                        'Penglihatan seseorang yang sangat tajam dari jarak jauh.',
+                        'Hewan kecil lebih berbahaya daripada hewan besar.',
+                        'Seseorang yang selalu introspeksi diri setiap hari.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa "Bagai bumi dengan langit" menggambarkan ...',
-                answers: [
-                    'Dua hal atau dua orang yang memiliki perbedaan sangat jauh dan bertolak belakang.',
-                    'Pemandangan alam yang sangat indah di sore hari.',
-                    'Hubungan yang saling melengkapi satu sama lain.',
-                    'Cita-cita yang sangat tinggi untuk diraih.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa "Bagai bumi dengan langit" menggambarkan ...',
+                    answers: [
+                        'Dua hal atau dua orang yang memiliki perbedaan sangat jauh dan bertolak belakang.',
+                        'Pemandangan alam yang sangat indah di sore hari.',
+                        'Hubungan yang saling melengkapi satu sama lain.',
+                        'Cita-cita yang sangat tinggi untuk diraih.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Seseorang yang baru mendapatkan sedikit kekuasaan atau jabatan lalu bertindak sombong dan semena-mena digambarkan dengan ...',
-                answers: [
-                    'Seperti kera mendapat bunga.',
-                    'Bagai kadal naik ke atas batang.',
-                    'Bagai pinang dibelah dua.',
-                    'Gali lubang tutup lubang.',
-                ],
-                correctAnswer: 1,
+                    question: 'Seseorang yang baru mendapatkan sedikit kekuasaan atau jabatan lalu bertindak sombong dan semena-mena digambarkan dengan ...',
+                    answers: [
+                        'Seperti kera mendapat bunga.',
+                        'Bagai kadal naik ke atas batang.',
+                        'Bagai pinang dibelah dua.',
+                        'Gali lubang tutup lubang.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: '"Seperti kera mendapat bunga" memiliki makna ...',
-                answers: [
-                    'Seseorang yang diberi barang berharga atau indah, tetapi tidak tahu cara menghargai dan memanfaatkannya.',
-                    'Hewan yang sangat menyukai keindahan alam.',
-                    'Hadiah istimewa untuk orang terkasih.',
-                    'Seseorang yang pandai merawat tanaman hias.',
-                ],
-                correctAnswer: 0,
+                    question: '"Seperti kera mendapat bunga" memiliki makna ...',
+                    answers: [
+                        'Seseorang yang diberi barang berharga atau indah, tetapi tidak tahu cara menghargai dan memanfaatkannya.',
+                        'Hewan yang sangat menyukai keindahan alam.',
+                        'Hadiah istimewa untuk orang terkasih.',
+                        'Seseorang yang pandai merawat tanaman hias.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa yang menggambarkan keadaan seseorang yang sudah terlanjur basah atau terlanjur melakukan kesalahan sehingga sekalian saja diteruskan adalah ...',
-                answers: [
-                    'Alang-alang mandi biar basah.',
-                    'Sambil menyelam minum air.',
-                    'Air tenang menghanyutkan.',
-                    'Bagai air di daun talas.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa yang menggambarkan keadaan seseorang yang sudah terlanjur basah atau terlanjur melakukan kesalahan sehingga sekalian saja diteruskan adalah ...',
+                    answers: [
+                        'Alang-alang mandi biar basah.',
+                        'Sambil menyelam minum air.',
+                        'Air tenang menghanyutkan.',
+                        'Bagai air di daun talas.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Arti "Guru kencing berdiri, murid kencing berlari" adalah ...',
-                answers: [
-                    'Teladan buruk yang dicontohkan oleh pemimpin atau guru akan ditiru secara lebih parah oleh bawahan atau muridnya.',
-                    'Murid harus lebih aktif bergerak daripada gurunya.',
-                    'Olahraga lari sangat baik untuk kesehatan tubuh.',
-                    'Peraturan sekolah wajib dipatuhi oleh semua siswa.',
-                ],
-                correctAnswer: 0,
+                    question: 'Arti "Guru kencing berdiri, murid kencing berlari" adalah ...',
+                    answers: [
+                        'Teladan buruk yang dicontohkan oleh pemimpin atau guru akan ditiru secara lebih parah oleh bawahan atau muridnya.',
+                        'Murid harus lebih aktif bergerak daripada gurunya.',
+                        'Olahraga lari sangat baik untuk kesehatan tubuh.',
+                        'Peraturan sekolah wajib dipatuhi oleh semua siswa.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa "Terlepas dari mulut buaya, masuk ke mulut harimau" berarti ...',
-                answers: [
-                    'Selamat dari satu bahaya atau musibah, tetapi langsung masuk ke dalam bahaya lain yang sama beratnya.',
-                    'Keberanian menghadapi hewan buas di hutan.',
-                    'Keberuntungan yang datang berturut-turut.',
-                    'Berhasil menyelesaikan dua ujian sulit sekaligus.',
-                ],
-                correctAnswer: 0,
+                    question: 'Peribahasa "Terlepas dari mulut buaya, masuk ke mulut harimau" berarti ...',
+                    answers: [
+                        'Selamat dari satu bahaya atau musibah, tetapi langsung masuk ke dalam bahaya lain yang sama beratnya.',
+                        'Keberanian menghadapi hewan buas di hutan.',
+                        'Keberuntungan yang datang berturut-turut.',
+                        'Berhasil menyelesaikan dua ujian sulit sekaligus.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Seseorang yang terlihat tenang di luar padahal hatinya sedang gelisah atau menderita digambarkan dengan peribahasa ...',
-                answers: [
-                    'Bagai api dalam sekam.',
-                    'Manis di luar pahit di dalam.',
-                    'Bagai cacing kepanasan.',
-                    'Seperti kerbau dicucuk hidung.',
-                ],
-                correctAnswer: 1,
+                    question: 'Seseorang yang terlihat tenang di luar padahal hatinya sedang gelisah atau menderita digambarkan dengan peribahasa ...',
+                    answers: [
+                        'Bagai api dalam sekam.',
+                        'Manis di luar pahit di dalam.',
+                        'Bagai cacing kepanasan.',
+                        'Seperti kerbau dicucuk hidung.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: '"Bagai cacing kepanasan" berarti ...',
-                answers: [
-                    'Orang yang sangat gelisah, panik, dan tidak bisa diam karena cemas atau takut.',
-                    'Tanah yang terlalu kering saat musim kemarau.',
-                    'Pekerja keras yang tahan banting di bawah terik matahari.',
-                    'Seseorang yang sedang demam tinggi.',
-                ],
-                correctAnswer: 0,
+                    question: '"Bagai cacing kepanasan" berarti ...',
+                    answers: [
+                        'Orang yang sangat gelisah, panik, dan tidak bisa diam karena cemas atau takut.',
+                        'Tanah yang terlalu kering saat musim kemarau.',
+                        'Pekerja keras yang tahan banting di bawah terik matahari.',
+                        'Seseorang yang sedang demam tinggi.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa "Di mana ada kemauan, di situ ada jalan" berarti ...',
-                answers: [
-                    'Setiap jalan raya pasti menuju ke kota besar.',
-                    'Jika seseorang memiliki tekad yang kuat, ia pasti akan menemukan cara untuk mencapai tujuannya.',
-                    'Perjalanan jauh membutuhkan peta yang akurat.',
-                    'Kemauan saja tidak cukup tanpa bantuan orang lain.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa "Di mana ada kemauan, di situ ada jalan" berarti ...',
+                    answers: [
+                        'Setiap jalan raya pasti menuju ke kota besar.',
+                        'Jika seseorang memiliki tekad yang kuat, ia pasti akan menemukan cara untuk mencapai tujuannya.',
+                        'Perjalanan jauh membutuhkan peta yang akurat.',
+                        'Kemauan saja tidak cukup tanpa bantuan orang lain.',
+                    ],
+                    correctAnswer: 1,
                 },
                 {
-                question: 'Seseorang yang meminta sesuatu yang mustahil atau tidak masuk akal digambarkan dengan peribahasa ...',
-                answers: [
-                    'Menanti kucing bertanduk.',
-                    'Bagai aur dengan tebing.',
-                    'Bersatu kita teguh.',
-                    'Gajah mati meninggalkan gading.',
-                ],
-                correctAnswer: 0,
+                    question: 'Seseorang yang meminta sesuatu yang mustahil atau tidak masuk akal digambarkan dengan peribahasa ...',
+                    answers: [
+                        'Menanti kucing bertanduk.',
+                        'Bagai aur dengan tebing.',
+                        'Bersatu kita teguh.',
+                        'Gajah mati meninggalkan gading.',
+                    ],
+                    correctAnswer: 0,
                 },
                 {
-                question: 'Peribahasa "Tak ada rotan, akar pun jadi" memiliki makna yang sejalan dengan peribahasa ...',
-                answers: [
-                    'Tiada gading yang tak retak.',
-                    'Tiada emas, bungkal diasah.',
-                    'Berat sama dipikul, ringan sama dijinjing.',
-                    'Air susu dibalas air tuba.',
-                ],
-                correctAnswer: 1,
+                    question: 'Peribahasa "Tak ada rotan, akar pun jadi" memiliki makna yang sejalan dengan peribahasa ...',
+                    answers: [
+                        'Tiada gading yang tak retak.',
+                        'Tiada emas, bungkal diasah.',
+                        'Berat sama dipikul, ringan sama dijinjing.',
+                        'Air susu dibalas air tuba.',
+                    ],
+                    correctAnswer: 1,
                 },
 
             ],

@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     optionRoot : {
         flexDirection : "row",
         borderWidth : 2,
-        borderColor : Colors.dark.borderColor,
+        borderColor : Colors.light.borderColor,
         borderRadius : 12,
         padding: 12,
         gap : 16

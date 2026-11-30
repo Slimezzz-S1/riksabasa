@@ -1,10 +1,9 @@
-import HeroCarousel from "@/components/ui/hero-carousel";
-import Category, { OptionProps } from "@/components/ui/select";
-import TabHeader from "@/components/ui/tab-header";
-import TabScreen from "@/components/ui/tab-screen";
-import { indexItems } from "@/constants/data";
-import React from "react";
-import { StyleSheet } from "react-native";
+import HeroCarousel from "@/components/ui/hero-carousel"
+import Category, { OptionProps } from "@/components/ui/select"
+import TabHeader from "@/components/ui/tab-header"
+import TabScreen from "@/components/ui/tab-screen"
+import { indexItems } from "@/constants/data"
+import React from "react"
 
 export default function HomePage() {
 	const categories : OptionProps[] = [

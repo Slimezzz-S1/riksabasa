@@ -13,7 +13,7 @@ export default function DifficultyScreen() {
             title: "Mudah",
             description: "materi dasar untuk pemula",
             url: {
-            pathname: "/quiz", params: {
+            pathname: "/(quiz)/material", params: {
                 category,
                 difficulty: "easy"
             }
@@ -24,7 +24,7 @@ export default function DifficultyScreen() {
             title: "Menengah",
             description: "Soal soal menengah untuk pemanasan",
             url: {
-                pathname: "/quiz",
+                pathname: "/(quiz)/material",
                 params: {
                     category,
                     difficulty: "intermediate"

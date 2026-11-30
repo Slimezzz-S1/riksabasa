@@ -36,20 +36,20 @@ export default function CountPage() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-	flex: 1,
-	justifyContent: 'center',
-	flexDirection: 'row',
-  },
-  mainContainer : {
-	flex : 1,
-	justifyContent : "center",
-	alignItems : "center",
-	flexDirection : "column",
-	gap : 12,
-  },
-  buttonContainer : {
-	gap: 12,
-	display : "flex"
-  }
+	container: {
+		flex: 1,
+		justifyContent: 'center',
+		flexDirection: 'row',
+	},
+	mainContainer: {
+		flex: 1,
+		justifyContent: "center",
+		alignItems: "center",
+		flexDirection: "column",
+		gap: 12,
+	},
+	buttonContainer: {
+		gap: 12,
+		display: "flex"
+	}
 });
