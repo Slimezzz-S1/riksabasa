@@ -13,7 +13,8 @@ export default function DifficultyScreen() {
             title: "Mudah",
             description: "Materi dasar untuk pemula",
             url: {
-            pathname: "/(quiz)/material", params: {
+            pathname: "/(quiz)/material",
+            params: {
                 category,
                 difficulty: "easy"
             }
@@ -36,7 +37,7 @@ export default function DifficultyScreen() {
             title: "Sedang",
             description: "Latihan lebih banyak dengan soal variatif",
             url: {
-                pathname: "/quiz",
+                pathname: "/(quiz)/material",
                 params: {
                     category,
                     difficulty: "medium"
@@ -48,7 +49,7 @@ export default function DifficultyScreen() {
             title: "Sulit",
             description: "Tingkat kesulitan yang cukup menantang",
             url: {
-                pathname: "/quiz",
+                pathname: "/(quiz)/material",
                 params: {
                     category,
                     difficulty: "hard"
@@ -60,7 +61,7 @@ export default function DifficultyScreen() {
             title: "Sangat Sulit",
             description: "Soal yang lebih menantang",
             url: {
-                pathname: "/quiz",
+                pathname: "/(quiz)/material",
                 params: {
                     category,
                     difficulty: "hard"
