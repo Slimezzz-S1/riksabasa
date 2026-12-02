@@ -28,10 +28,14 @@ export default function TabScreen({
 }
 
 const styles = StyleSheet.create({
-    root: { flex: 1 },
+    root: {
+        flex: 1
+    },
     content: {
         padding: 16,
         paddingBottom: 32,
         gap: 16,
     },
 })
+
+
