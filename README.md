@@ -1,56 +1,48 @@
-# Welcome to your Expo app 👋
+# RiksaBasa
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## English
 
-## Get started
+Languages and Literature quiz app
 
-1. Install dependencies
+Stacks : Expo
 
-   ```bash
-   npm install
-   ```
+## Features
+1. Cool looking UI
+2. Loads of materials
+3. A short explanation before taking the quiz
+4. Challenging levels
+5. Material tab for showing all materials
 
-2. Start the app
+## Categories
+1. Indonesian
+2. Sundanese
+3. Indonesian Literature
 
-   ```bash
-   npx expo start
-   ```
+## Planning for future
+1. Storing the data in sqlite
+2. creating more languages
+3. sotring user's progress
 
-In the output, you'll find options to open the app in a
+## Bahasa Indonesia
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Aplikasi kuis bahasa dan budaya
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Stacks : Expo
 
-## Get a fresh project
+### Fitur-fitur
+1. UI yang menarik
+2. Materi-materi yang lengkap
+3. Dikasih penjelasan singkat sebelum quiz
+4. Perrtanyaan yang varian
+5. Berbagai level yang menantang
+6. halaman materi untuk melihat semua materi
 
-When you're ready, run:
+### Kategori-kategori
+1. Bahasa Indonesia
+2. Bahasa Sunda
+3. Sastra Indonesia
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Rencana pengembangan
+1. Simpan data pertanyaan dan materi ke sqlite
+2. menambahkan pertanyaan
+3. Menyimpan progress pengguna
